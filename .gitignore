@@ -23,3 +23,8 @@ pipeline1/outputs_run/
 pipeline1/notebooks/*.html
 pipeline1/notebooks/*_backup.ipynb
 pipeline1/notebooks/first_pipeline_full_writeup.ipynb
+
+photos/
+pipeline2/data_private/
+pipeline1_local_backup/
+*.zip

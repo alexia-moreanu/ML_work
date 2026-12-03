@@ -1,0 +1,23 @@
+# core
+numpy>=2.0
+pandas>=2.0
+scikit-learn>=1.5
+matplotlib>=3.8
+
+# image decoding (HEIC comes out of Google Takeout)
+pillow>=11.0
+pillow-heif>=0.18
+
+# models
+xgboost>=3.0
+torch>=2.4
+torchvision>=0.19
+open_clip_torch>=2.24
+transformers>=4.40
+sentencepiece>=0.2
+opencv-python-headless>=4.10   # YuNet face detector
+
+# notebook + tests
+jupyter>=1.0
+nbformat>=5.10
+pytest>=8.0

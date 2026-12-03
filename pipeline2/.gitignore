@@ -1,0 +1,7 @@
+data_private/
+outputs/
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+*.zip
