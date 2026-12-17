@@ -9,7 +9,12 @@ each training fold (zero test-fold leakage). Remember the Pipeline 2 self-correc
 
 from __future__ import annotations
 
+import platform
+import subprocess
+import sys
+import tempfile
 import warnings
+from pathlib import Path
 from typing import Tuple
 
 warnings.filterwarnings("ignore", category=FutureWarning)
@@ -23,10 +28,20 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import StratifiedShuffleSplit
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
-from xgboost import XGBClassifier, XGBRegressor
 
 from config import SEED, set_seed
 from survival import cox_ph_loss, safe_c_index
+
+
+def _run_xgb_subprocess(mode: str, arrays: dict) -> np.ndarray:
+    """Run XGBoost in a torch-free child process (avoids macOS ARM64 dual-libomp SIGSEGV)."""
+    worker = Path(__file__).resolve().parent / "_xgb_worker.py"
+    with tempfile.TemporaryDirectory() as td:
+        in_npz = Path(td) / "in.npz"
+        out_npy = Path(td) / "out.npy"
+        np.savez(in_npz, **arrays)
+        subprocess.run([sys.executable, str(worker), mode, str(in_npz), str(out_npy)], check=True)
+        return np.load(out_npy).astype(np.float32)
 
 
 # ------------------------------------------------ Inner validation split helper --
@@ -148,8 +163,19 @@ def fit_predict_xgboost_cox(
     X_te: np.ndarray,
     strata_tr: np.ndarray,
     seed: int = SEED,
+    use_subprocess: bool | None = None,
 ) -> np.ndarray:
     """CS156 Session 14 XGBoost Cox survival baseline (signed survival time: +t event, -t censored)."""
+    if use_subprocess is None:
+        use_subprocess = platform.system() == "Darwin"
+    if use_subprocess:
+        return _run_xgb_subprocess(
+            "cox",
+            {"X_tr": X_tr, "t_tr": t_tr, "e_tr": e_tr, "X_te": X_te, "strata_tr": strata_tr, "seed": np.int64(seed)},
+        )
+
+    from xgboost import XGBRegressor
+
     tr_sub, va_sub = make_inner_val_split(strata_tr, seed=seed)
     # XGBoost survival:cox convention: positive time = event observed, negative time = right-censored
     y_tr = np.where(e_tr > 0.5, t_tr, -t_tr).astype(np.float32)
@@ -296,6 +322,13 @@ def fit_predict_classical_binary(
         return clf.predict_proba(X_te_s)[:, 1].astype(np.float32)
 
     if kind == "xgboost":
+        if platform.system() == "Darwin":
+            return _run_xgb_subprocess(
+                "binary",
+                {"X_tr": X_tr, "y_tr": y_tr, "X_te": X_te, "seed": np.int64(seed)},
+            )
+        from xgboost import XGBClassifier
+
         pos = max(float(y_tr.sum()), 1.0)
         neg = max(float(len(y_tr) - pos), 1.0)
         clf = XGBClassifier(

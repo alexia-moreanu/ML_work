@@ -87,3 +87,52 @@ def test_sparse_graph_attention_mask_compliance():
     assert torch.allclose(attn.sum(dim=-1), torch.ones(3, 18), atol=1e-5)
     non_edges = torch.tensor(mask == 0)
     assert attn[:, non_edges].max().item() < 1e-6
+
+
+def test_xgboost_subprocess_isolation_cox_and_binary():
+    """Verify isolated XGBoost worker runs cleanly after torch is imported (macOS ARM64 SIGSEGV guard)."""
+    from baselines import _run_xgb_subprocess, fit_predict_xgboost_cox
+
+    rng = np.random.default_rng(156)
+    X_tr = rng.normal(size=(60, 12)).astype(np.float32)
+    X_te = rng.normal(size=(15, 12)).astype(np.float32)
+    t_tr = rng.uniform(30, 1200, size=60).astype(np.float32)
+    e_tr = (rng.random(60) < 0.65).astype(np.float32)
+    strata_tr = e_tr.astype(np.int64)
+    y_tr = (X_tr[:, 0] > 0).astype(np.int64)
+
+    pred_cox = fit_predict_xgboost_cox(X_tr, t_tr, e_tr, X_te, strata_tr, seed=156, use_subprocess=True)
+    assert pred_cox.shape == (15,) and np.all(np.isfinite(pred_cox))
+
+    pred_bin = _run_xgb_subprocess("binary", {"X_tr": X_tr, "y_tr": y_tr, "X_te": X_te, "seed": np.int64(156)})
+    assert pred_bin.shape == (15,) and np.all((pred_bin >= 0.0) & (pred_bin <= 1.0))
+
+
+@pytest.mark.skipif(not torch.backends.mps.is_available(), reason="Apple Silicon MPS not available")
+def test_mps_gnn_and_cox_smoke():
+    """Verify PathwayGNN, PatientGraphGNN, and Breslow cox_ph_loss run cleanly on Apple Silicon MPS."""
+    from survival import cox_ph_loss
+
+    dev = torch.device("mps")
+    A_hat, A_mean, L_sym, dst, src, mask = _graph_ops(20)
+    A_hat, A_mean, L_sym = A_hat.to(dev), A_mean.to(dev), L_sym.to(dev)
+    dst, src = dst.to(dev), src.to(dev)
+    attn_bias = torch.where(torch.tensor(mask > 0, dtype=torch.bool, device=dev), 0.0, float("-inf")).view(1, 1, 20, 20)
+
+    pw = PathwayGNN("gatv2", in_channels=3, hidden_dim=16, num_layers=2, num_heads=2, num_nodes=20).to(dev)
+    X_pw = torch.randn(8, 20, 3, device=dev)
+    t = torch.tensor([100.0, 200.0, 200.0, 50.0, 400.0, 300.0, 150.0, 80.0], device=dev)
+    e = torch.tensor([1.0, 1.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0], device=dev)
+    out, _, _, _ = pw(X_pw, A_hat, A_mean, dst, src, L_sym=L_sym, attn_bias=attn_bias, return_diagnostics=True)
+    loss = cox_ph_loss(out, t, e)
+    loss.backward()
+    assert torch.isfinite(loss)
+
+    pat = PatientGraphGNN("gatv2", in_dim=16, hidden_dim=16, num_layers=2, num_heads=2).to(dev)
+    X_pat = torch.randn(20, 16, device=dev)
+    out2, _, _ = pat(X_pat, A_hat, A_mean, dst, src, L_sym=L_sym, return_diagnostics=True)
+    t2 = torch.arange(1, 21, dtype=torch.float32, device=dev) * 10.0
+    e2 = (torch.arange(20, device=dev) % 2 == 0).float()
+    loss2 = cox_ph_loss(out2, t2, e2)
+    loss2.backward()
+    assert torch.isfinite(loss2)
