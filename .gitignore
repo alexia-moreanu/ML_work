@@ -8,6 +8,7 @@ Screenshot*.png
 machine_learning_mind_map.png
 ml_mind_map_from_sketch.png
 *.pdf
+!pipeline3/paper/final_paper.pdf
 
 # Python build / environment files
 *.egg-info/
