@@ -1,0 +1,519 @@
+{
+  "mode": "quick",
+  "device": "cpu",
+  "n_patients": 869,
+  "n_multimodal": 571,
+  "k_default": 10,
+  "topology_audit": {
+    "TITAN": {
+      "cohort_homophily": 0.8916,
+      "cohort_homophily_adj": 0.7793,
+      "idh_homophily": 0.8721,
+      "idh_homophily_adj": 0.7383,
+      "log_pfi_morans_i": 0.1362
+    },
+    "Prov-GigaPath": {
+      "cohort_homophily": 0.8658,
+      "cohort_homophily_adj": 0.7292,
+      "idh_homophily": 0.7821,
+      "idh_homophily_adj": 0.5602,
+      "log_pfi_morans_i": 0.1489
+    },
+    "Joint (TITAN+GigaPath)": {
+      "cohort_homophily": 0.9027,
+      "cohort_homophily_adj": 0.8025,
+      "idh_homophily": 0.8684,
+      "idh_homophily_adj": 0.7314,
+      "log_pfi_morans_i": 0.1498
+    }
+  },
+  "slide_only_pfi": {
+    "models": {
+      "PCA + L2 Cox (CS156)": {
+        "c_pan": 0.745079797898789,
+        "c_pan_ci_lo": 0.7266467850981779,
+        "c_pan_ci_hi": 0.7670476210483522,
+        "c_lgg": 0.6830084947192195,
+        "c_lgg_ci_lo": 0.637920437539915,
+        "c_lgg_ci_hi": 0.7242317279799912,
+        "c_gbm": 0.5381335400717123,
+        "c_within_mean": 0.6105710173954659,
+        "logrank_p_pan": 3.302027342931369e-82,
+        "logrank_p_lgg": 1.0479179349040126e-06,
+        "category": "CS156 Baseline"
+      },
+      "RBF Kernel Cox (CS156)": {
+        "c_pan": 0.7333627395941936,
+        "c_pan_ci_lo": 0.7120277501285075,
+        "c_pan_ci_hi": 0.7546846583125757,
+        "c_lgg": 0.6581030527251307,
+        "c_lgg_ci_lo": 0.6151014740877566,
+        "c_lgg_ci_hi": 0.6961100169913627,
+        "c_gbm": 0.5319152372645928,
+        "c_within_mean": 0.5950091449948618,
+        "logrank_p_pan": 1.0420569090294743e-69,
+        "logrank_p_lgg": 5.556048016779245e-06,
+        "category": "CS156 Baseline"
+      },
+      "XGBoost Cox (CS156)": {
+        "c_pan": 0.7592709920603096,
+        "c_pan_ci_lo": 0.7402435058338647,
+        "c_pan_ci_hi": 0.7781995101316528,
+        "c_lgg": 0.6994192174937478,
+        "c_lgg_ci_lo": 0.6558350388689549,
+        "c_lgg_ci_hi": 0.7370203318778143,
+        "c_gbm": 0.5680298478534742,
+        "c_within_mean": 0.633724532673611,
+        "logrank_p_pan": 4.0130400583713003e-84,
+        "logrank_p_lgg": 1.9504683848025544e-11,
+        "category": "CS156 Baseline"
+      },
+      "Slide MLP (CS156, No Graph)": {
+        "c_pan": 0.7530555778330259,
+        "c_pan_ci_lo": 0.73289859514807,
+        "c_pan_ci_hi": 0.7731431115083061,
+        "c_lgg": 0.6922679453527065,
+        "c_lgg_ci_lo": 0.6425247648990208,
+        "c_lgg_ci_hi": 0.7351051777677567,
+        "c_gbm": 0.5626998740188003,
+        "c_within_mean": 0.6274839096857534,
+        "logrank_p_pan": 2.853031244724423e-87,
+        "logrank_p_lgg": 8.951704516186771e-09,
+        "category": "CS156 Baseline"
+      },
+      "k-NN Risk Propagation (Non-Parametric)": {
+        "c_pan": 0.7413104499157912,
+        "c_pan_ci_lo": 0.7191458263562123,
+        "c_pan_ci_hi": 0.7636131090640497,
+        "c_lgg": 0.6893743670297419,
+        "c_lgg_ci_lo": 0.6439665910268119,
+        "c_lgg_ci_hi": 0.7286864698134726,
+        "c_gbm": 0.5243886681525988,
+        "c_within_mean": 0.6068815175911704,
+        "logrank_p_pan": 2.747330312162999e-82,
+        "logrank_p_lgg": 3.9507008277570636e-09,
+        "category": "CS156 Baseline"
+      },
+      "Patient GCN (Inductive)": {
+        "c_pan": 0.755329216456813,
+        "c_pan_ci_lo": 0.7337640247429632,
+        "c_pan_ci_hi": 0.7746558549615736,
+        "c_lgg": 0.7052063741396771,
+        "c_lgg_ci_lo": 0.6626189041162994,
+        "c_lgg_ci_hi": 0.7406814272887049,
+        "c_gbm": 0.5547372161385147,
+        "c_within_mean": 0.629971795139096,
+        "logrank_p_pan": 2.292076356695917e-78,
+        "logrank_p_lgg": 4.916791568928891e-12,
+        "category": "Inductive GNN"
+      },
+      "Patient ResGCN (Inductive)": {
+        "c_pan": 0.7556981313657871,
+        "c_pan_ci_lo": 0.7361180322880222,
+        "c_pan_ci_hi": 0.7769785767421529,
+        "c_lgg": 0.7099394415393837,
+        "c_lgg_ci_lo": 0.6620570118582298,
+        "c_lgg_ci_hi": 0.749774895386962,
+        "c_gbm": 0.5563039054171915,
+        "c_within_mean": 0.6331216734782876,
+        "logrank_p_pan": 7.3972310230497455e-90,
+        "logrank_p_lgg": 1.2710307040744932e-10,
+        "category": "Inductive GNN"
+      },
+      "Patient GraphSAGE (Inductive)": {
+        "c_pan": 0.7516921966476863,
+        "c_pan_ci_lo": 0.7305420805728343,
+        "c_pan_ci_hi": 0.7718144258966966,
+        "c_lgg": 0.7028708430647128,
+        "c_lgg_ci_lo": 0.6599077182861678,
+        "c_lgg_ci_hi": 0.7405492802367281,
+        "c_gbm": 0.5489711535355493,
+        "c_within_mean": 0.625920998300131,
+        "logrank_p_pan": 5.1493088251739514e-83,
+        "logrank_p_lgg": 1.5016161543346822e-10,
+        "category": "Inductive GNN"
+      },
+      "Patient GATv2 (Inductive)": {
+        "c_pan": 0.7521573502285669,
+        "c_pan_ci_lo": 0.7322679187866663,
+        "c_pan_ci_hi": 0.7730019579451924,
+        "c_lgg": 0.7038215902279726,
+        "c_lgg_ci_lo": 0.6580017825235623,
+        "c_lgg_ci_hi": 0.7468970189939624,
+        "c_gbm": 0.5525890751687825,
+        "c_within_mean": 0.6282053326983776,
+        "logrank_p_pan": 3.001930870160963e-85,
+        "logrank_p_lgg": 6.50763566963828e-12,
+        "category": "Inductive GNN"
+      },
+      "Patient GATv2 (Transductive)": {
+        "c_pan": 0.7554054054054054,
+        "c_pan_ci_lo": 0.7353477008542804,
+        "c_pan_ci_hi": 0.7760367358842394,
+        "c_lgg": 0.6977037389165616,
+        "c_lgg_ci_lo": 0.6515970281840342,
+        "c_lgg_ci_hi": 0.7401194630547399,
+        "c_gbm": 0.5618599993539426,
+        "c_within_mean": 0.6297818691352521,
+        "logrank_p_pan": 4.5847905738469214e-86,
+        "logrank_p_lgg": 8.374206557638198e-10,
+        "category": "Transductive GNN"
+      },
+      "Patient GCN (Rewired Null)": {
+        "c_pan": 0.5089421765979629,
+        "c_pan_ci_lo": 0.48714638219416073,
+        "c_pan_ci_hi": 0.535501804064127,
+        "c_lgg": 0.47376144513568813,
+        "c_lgg_ci_lo": 0.4318980477622023,
+        "c_lgg_ci_hi": 0.5177034551332784,
+        "c_gbm": 0.49206964499143974,
+        "c_within_mean": 0.48291554506356393,
+        "logrank_p_pan": 0.7958408187532137,
+        "logrank_p_lgg": 0.6126217500135397,
+        "category": "Null Graph Control"
+      },
+      "Patient GATv2 (Rewired Null)": {
+        "c_pan": 0.7541944021172508,
+        "c_pan_ci_lo": 0.7329221119365594,
+        "c_pan_ci_hi": 0.7745935065064177,
+        "c_lgg": 0.6971250232519687,
+        "c_lgg_ci_lo": 0.6513252823282119,
+        "c_lgg_ci_hi": 0.739824190784438,
+        "c_gbm": 0.5609716703814969,
+        "c_within_mean": 0.6290483468167327,
+        "logrank_p_pan": 1.03866372312501e-91,
+        "logrank_p_lgg": 2.587595190946353e-09,
+        "category": "Null Graph Control"
+      }
+    },
+    "gamma_topo_gatv2": -2.267857142857176,
+    "gamma_topo_gcn": 108.36684303350722
+  },
+  "slide_only_idh": {
+    "models": {
+      "PCA + L2 Logistic (CS156)": {
+        "auroc": 0.9591265397536394,
+        "bal_acc": 0.9045416369744477,
+        "macro_f1": 0.9051188046403358,
+        "auroc_lgg": 0.8934458509142054,
+        "auroc_gbm": 0.884767406506537,
+        "category": "CS156 Baseline"
+      },
+      "RBF SVM (CS156)": {
+        "auroc": 0.9733215412806678,
+        "bal_acc": 0.9274088873053039,
+        "macro_f1": 0.9279141812737424,
+        "auroc_lgg": 0.9349085794655414,
+        "auroc_gbm": 0.9283976892672545,
+        "category": "CS156 Baseline"
+      },
+      "XGBoost (CS156)": {
+        "auroc": 0.9668380331874173,
+        "bal_acc": 0.9157080321693983,
+        "macro_f1": 0.9164610234337638,
+        "auroc_lgg": 0.9199999999999999,
+        "auroc_gbm": 0.8809668592277289,
+        "category": "CS156 Baseline"
+      },
+      "Slide MLP (CS156, No Graph)": {
+        "auroc": 0.9558752417794971,
+        "bal_acc": 0.9195637788862873,
+        "macro_f1": 0.9202723573542702,
+        "auroc_lgg": 0.9010689170182842,
+        "auroc_gbm": 0.8837032532684707,
+        "category": "CS156 Baseline"
+      },
+      "k-NN Label Propagation": {
+        "auroc": 0.9644584139264991,
+        "bal_acc": 0.914371882317011,
+        "macro_f1": 0.916107962731726,
+        "auroc_lgg": 0.9287201125175808,
+        "auroc_gbm": 0.8705533596837944,
+        "category": "CS156 Baseline"
+      },
+      "Patient GCN (Inductive)": {
+        "auroc": 0.9534256337167871,
+        "bal_acc": 0.9030782347551665,
+        "macro_f1": 0.9038036027419099,
+        "auroc_lgg": 0.8903797468354431,
+        "auroc_gbm": 0.8453937366980845,
+        "category": "Inductive GNN"
+      },
+      "Patient ResGCN (Inductive)": {
+        "auroc": 0.962606891988191,
+        "bal_acc": 0.9246156978519801,
+        "macro_f1": 0.9253344299032054,
+        "auroc_lgg": 0.9072011251758086,
+        "auroc_gbm": 0.9128914563697172,
+        "category": "Inductive GNN"
+      },
+      "Patient GraphSAGE (Inductive)": {
+        "auroc": 0.9551244528148223,
+        "bal_acc": 0.9118522854525095,
+        "macro_f1": 0.9126480619017933,
+        "auroc_lgg": 0.8899015471167371,
+        "auroc_gbm": 0.8236546062633019,
+        "category": "Inductive GNN"
+      },
+      "Patient GATv2 (Inductive)": {
+        "auroc": 0.9602336353456173,
+        "bal_acc": 0.9167705894329634,
+        "macro_f1": 0.9176814922921103,
+        "auroc_lgg": 0.8997749648382559,
+        "auroc_gbm": 0.8657646701124962,
+        "category": "Inductive GNN"
+      },
+      "Patient GATv2 (Rewired Null)": {
+        "auroc": 0.9603672503308561,
+        "bal_acc": 0.9206263361498523,
+        "macro_f1": 0.9214954582567871,
+        "auroc_lgg": 0.8971308016877636,
+        "auroc_gbm": 0.8709334144116753,
+        "category": "Null Graph Control"
+      }
+    },
+    "gamma_topo_gatv2": -0.030656934306583436
+  },
+  "representation_comparison": {
+    "TITAN (20x)": {
+      "slide_mlp": {
+        "c_pan": 0.7424773438126554,
+        "c_pan_ci_lo": 0.7230476506065951,
+        "c_pan_ci_hi": 0.7643157130662428,
+        "c_lgg": 0.7015067275696009,
+        "c_lgg_ci_lo": 0.6589616509889055,
+        "c_lgg_ci_hi": 0.7421875539779719,
+        "c_gbm": 0.5251962399457312,
+        "c_within_mean": 0.613351483757666,
+        "logrank_p_pan": 2.772983822745559e-82,
+        "logrank_p_lgg": 1.2320413098623783e-09
+      },
+      "patient_gatv2": {
+        "c_pan": 0.7447349426577913,
+        "c_pan_ci_lo": 0.7261736825934142,
+        "c_pan_ci_hi": 0.7674245727569842,
+        "c_lgg": 0.6914825455221876,
+        "c_lgg_ci_lo": 0.6510250391851033,
+        "c_lgg_ci_hi": 0.7327103145847631,
+        "c_gbm": 0.5378912685337727,
+        "c_within_mean": 0.6146869070279801,
+        "logrank_p_pan": 2.766797218859623e-86,
+        "logrank_p_lgg": 4.587730258450425e-08
+      }
+    },
+    "Prov-GigaPath (20x)": {
+      "slide_mlp": {
+        "c_pan": 0.7561953645039698,
+        "c_pan_ci_lo": 0.7371705653103948,
+        "c_pan_ci_hi": 0.7776638575883648,
+        "c_lgg": 0.6851580100448504,
+        "c_lgg_ci_lo": 0.6344981926217426,
+        "c_lgg_ci_hi": 0.7291250132032048,
+        "c_gbm": 0.576121717220661,
+        "c_within_mean": 0.6306398636327557,
+        "logrank_p_pan": 2.957002024193391e-76,
+        "logrank_p_lgg": 5.157497225500866e-09
+      },
+      "patient_gatv2": {
+        "c_pan": 0.7534325126313257,
+        "c_pan_ci_lo": 0.7343019242418581,
+        "c_pan_ci_hi": 0.7753722239101569,
+        "c_lgg": 0.6909244982741872,
+        "c_lgg_ci_lo": 0.6439359466534825,
+        "c_lgg_ci_hi": 0.7359954029635258,
+        "c_gbm": 0.5616500306877281,
+        "c_within_mean": 0.6262872644809576,
+        "logrank_p_pan": 8.43851031236531e-81,
+        "logrank_p_lgg": 2.3453437586053115e-11
+      }
+    },
+    "Joint (TITAN+GigaPath)": {
+      "slide_mlp": {
+        "c_pan": 0.7530555778330259,
+        "c_pan_ci_lo": 0.7337070650734788,
+        "c_pan_ci_hi": 0.7738754229298389,
+        "c_lgg": 0.6922679453527065,
+        "c_lgg_ci_lo": 0.6421380883029796,
+        "c_lgg_ci_hi": 0.7395562802676381,
+        "c_gbm": 0.5626998740188003,
+        "c_within_mean": 0.6274839096857534,
+        "logrank_p_pan": 2.853031244724423e-87,
+        "logrank_p_lgg": 8.951704516186771e-09
+      },
+      "patient_gatv2": {
+        "c_pan": 0.7521573502285669,
+        "c_pan_ci_lo": 0.7333196602769779,
+        "c_pan_ci_hi": 0.7745270748192296,
+        "c_lgg": 0.7038215902279726,
+        "c_lgg_ci_lo": 0.6574517000105158,
+        "c_lgg_ci_hi": 0.7480072965157735,
+        "c_gbm": 0.5525890751687825,
+        "c_within_mean": 0.6282053326983776,
+        "logrank_p_pan": 3.001930870160963e-85,
+        "logrank_p_lgg": 6.50763566963828e-12
+      }
+    }
+  },
+  "missing_genomics_propagation": {
+    "models": {
+      "Seq-Neighbor Propagated GCN (Inductive)": {
+        "c_pan": 0.7500757309551794,
+        "c_pan_ci_lo": 0.7202575838314051,
+        "c_pan_ci_hi": 0.7769743239272733,
+        "c_lgg": 0.6785327874069202,
+        "c_lgg_ci_lo": 0.633530365522752,
+        "c_lgg_ci_hi": 0.7230003993580179,
+        "c_gbm": 0.5623179965055329,
+        "c_within_mean": 0.6204253919562266,
+        "logrank_p_pan": 2.7007002954259476e-22,
+        "logrank_p_lgg": 5.3474539755540177e-08,
+        "category": "Missing-Genomics GNN",
+        "gap_recovered_pan": -0.1907780979827045,
+        "gap_recovered_lgg": -0.16446911866759087,
+        "gap_recovered_gbm": -0.13422818791946178
+      },
+      "Seq-Neighbor Propagated ResGCN (Inductive)": {
+        "c_pan": 0.7448412073331798,
+        "c_pan_ci_lo": 0.7156737853044398,
+        "c_pan_ci_hi": 0.7750744876376752,
+        "c_lgg": 0.6697498780151473,
+        "c_lgg_ci_lo": 0.6224164131166654,
+        "c_lgg_ci_hi": 0.7151027365619238,
+        "c_gbm": 0.5445544554455446,
+        "c_within_mean": 0.6071521667303459,
+        "logrank_p_pan": 1.0273676979897213e-19,
+        "logrank_p_lgg": 6.874140945792795e-07,
+        "category": "Missing-Genomics GNN",
+        "gap_recovered_pan": -0.4397694524495659,
+        "gap_recovered_lgg": -0.45176960444136016,
+        "gap_recovered_gbm": -0.5436241610738233
+      },
+      "Seq-Neighbor Propagated GraphSAGE (Inductive)": {
+        "c_pan": 0.7588968726144749,
+        "c_pan_ci_lo": 0.7287461600895464,
+        "c_pan_ci_hi": 0.7872195059308462,
+        "c_lgg": 0.6924708827460382,
+        "c_lgg_ci_lo": 0.6498441953391824,
+        "c_lgg_ci_hi": 0.734168624817979,
+        "c_gbm": 0.5719277810133955,
+        "c_within_mean": 0.6321993318797168,
+        "logrank_p_pan": 3.9264295345073753e-25,
+        "logrank_p_lgg": 5.006968487688842e-11,
+        "category": "Missing-Genomics GNN",
+        "gap_recovered_pan": 0.22881844380403604,
+        "gap_recovered_lgg": 0.29146426092991234,
+        "gap_recovered_gbm": 0.0872483221476517
+      },
+      "Seq-Neighbor Propagated GATv2 (Inductive)": {
+        "c_pan": 0.74894885434211,
+        "c_pan_ci_lo": 0.7174719721290281,
+        "c_pan_ci_hi": 0.7800134139312854,
+        "c_lgg": 0.6716804209007786,
+        "c_lgg_ci_lo": 0.6207325086847795,
+        "c_lgg_ci_hi": 0.7148498234033669,
+        "c_gbm": 0.5812463599301106,
+        "c_within_mean": 0.6264633904154446,
+        "logrank_p_pan": 4.0837271097267446e-20,
+        "logrank_p_lgg": 3.8333943468589536e-07,
+        "category": "Missing-Genomics GNN",
+        "gap_recovered_pan": -0.24438040345821258,
+        "gap_recovered_lgg": -0.3886190145732104,
+        "gap_recovered_gbm": 0.30201342281879157
+      },
+      "Seq-Neighbor Propagated GATv2 (Rewired Null)": {
+        "c_pan": 0.7499787953325497,
+        "c_pan_ci_lo": 0.7176061073231197,
+        "c_pan_ci_hi": 0.7795893570454809,
+        "c_lgg": 0.6758172985128456,
+        "c_lgg_ci_lo": 0.6277281290553045,
+        "c_lgg_ci_hi": 0.7175252070046518,
+        "c_gbm": 0.5725101921956901,
+        "c_within_mean": 0.6241637453542679,
+        "logrank_p_pan": 1.8768769907875025e-20,
+        "logrank_p_lgg": 1.2518167557444512e-07,
+        "category": "Null Graph Control",
+        "gap_recovered_pan": -0.19538904899135331,
+        "gap_recovered_lgg": -0.2532963219986101,
+        "gap_recovered_gbm": 0.10067114093959634
+      },
+      "Oracle Multimodal (Slide + True Omics)": {
+        "c_pan": 0.7751093554992791,
+        "c_pan_ci_lo": 0.7461805089436458,
+        "c_pan_ci_hi": 0.8000890438108734,
+        "c_lgg": 0.714131149627681,
+        "c_lgg_ci_lo": 0.6711766877339598,
+        "c_lgg_ci_hi": 0.7544396026397608,
+        "c_gbm": 0.6115317414094351,
+        "c_within_mean": 0.662831445518558,
+        "logrank_p_pan": 1.989479647258977e-25,
+        "logrank_p_lgg": 4.357855247858011e-09,
+        "category": "Upper Bound"
+      },
+      "Slide-Only MLP (0% Omics)": {
+        "c_pan": 0.7540864423414799,
+        "c_pan_ci_lo": 0.7232986369276414,
+        "c_pan_ci_hi": 0.7835273351326436,
+        "c_lgg": 0.6835606848123554,
+        "c_lgg_ci_lo": 0.6406014767309396,
+        "c_lgg_ci_hi": 0.7252579777852207,
+        "c_gbm": 0.5681421083284799,
+        "c_within_mean": 0.6258513965704177,
+        "logrank_p_pan": 7.479266618541028e-23,
+        "logrank_p_lgg": 6.168594542829045e-09,
+        "category": "Slide-Only Baseline"
+      },
+      "Slide k-NN Omics Imputation + Cox": {
+        "c_pan": 0.7547165238885725,
+        "c_pan_ci_lo": 0.7258736355571932,
+        "c_pan_ci_hi": 0.7823557050911124,
+        "c_lgg": 0.681799859982604,
+        "c_lgg_ci_lo": 0.6370145301371625,
+        "c_lgg_ci_hi": 0.7219574354659849,
+        "c_gbm": 0.5809551543389633,
+        "c_within_mean": 0.6313775071607837,
+        "logrank_p_pan": 4.73567984553219e-21,
+        "logrank_p_lgg": 3.499546990664801e-07,
+        "category": "Non-Parametric Graph",
+        "gap_recovered_pan": 0.02997118155619613,
+        "gap_recovered_lgg": -0.05759888965995536,
+        "gap_recovered_gbm": 0.295302013422818
+      }
+    },
+    "gamma_topo_gatv2": -0.20047169811321006
+  },
+  "gat_neighbor_homophily_audit": {
+    "mean_attn_same_idh": 0.09082539481171056,
+    "mean_attn_diff_idh": 0.09105883445135543,
+    "ratio_same_over_diff": 0.9974363866938186,
+    "n_same_edges": 6917,
+    "n_diff_edges": 1023,
+    "mannwhitney_p": 0.002810602380237331
+  },
+  "paired_tests": {
+    "Patient GATv2 vs Slide MLP (PFI, N=869)": {
+      "delta_c": -0.0008982276044590121,
+      "ci_lo": -0.006272172533945982,
+      "ci_hi": 0.004855989197673945,
+      "p_value": 0.7775
+    },
+    "Patient GATv2 vs Rewired Null (PFI, N=869)": {
+      "delta_c": -0.0020370518886838607,
+      "ci_lo": -0.007750229249510038,
+      "ci_hi": 0.003631659499554337,
+      "p_value": 0.56
+    },
+    "Seq-Neighbor GATv2 vs Slide-Only MLP (N=571)": {
+      "delta_c": -0.005137587999369919,
+      "ci_lo": -0.01510054861114947,
+      "ci_hi": 0.002983296720344402,
+      "p_value": 0.25
+    },
+    "Seq-Neighbor GATv2 vs Rewired Null (N=571)": {
+      "delta_c": -0.0010299409904397372,
+      "ci_lo": -0.010865339153751565,
+      "ci_hi": 0.008012838617350018,
+      "p_value": 0.8325
+    }
+  },
+  "elapsed_sec": 73.9
+}

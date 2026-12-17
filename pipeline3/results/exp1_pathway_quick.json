@@ -1,0 +1,774 @@
+{
+  "mode": "quick",
+  "device": "cpu",
+  "n_patients": 647,
+  "n_genes": 150,
+  "n_edges": 1414,
+  "seeds": [
+    156
+  ],
+  "survival": {
+    "PFI": {
+      "models": {
+        "PCA + L2 Cox (CS156)": {
+          "c_pan": 0.7770948148282656,
+          "c_pan_ci_lo": 0.7513519663016596,
+          "c_pan_ci_hi": 0.8029108452163947,
+          "c_lgg": 0.7253274593871691,
+          "c_lgg_ci_lo": 0.6789454421219612,
+          "c_lgg_ci_hi": 0.7585076490986944,
+          "c_gbm": 0.539833531510107,
+          "c_within_mean": 0.632580495448638,
+          "logrank_p_pan": 5.875363256127015e-37,
+          "logrank_p_lgg": 5.780503989138351e-12,
+          "c_pan_fold_mean": 0.7791128886115211,
+          "c_pan_fold_sd": 0.009063923231121507,
+          "category": "CS156 Baseline",
+          "graph_type": "none"
+        },
+        "RBF Kernel Cox (CS156)": {
+          "c_pan": 0.7353301676941375,
+          "c_pan_ci_lo": 0.7070110696236405,
+          "c_pan_ci_hi": 0.7702698377558873,
+          "c_lgg": 0.6410337096330094,
+          "c_lgg_ci_lo": 0.5971943520845666,
+          "c_lgg_ci_hi": 0.684630808703492,
+          "c_gbm": 0.6020214030915577,
+          "c_within_mean": 0.6215275563622835,
+          "logrank_p_pan": 5.080974288526318e-28,
+          "logrank_p_lgg": 5.817679264734219e-06,
+          "c_pan_fold_mean": 0.7522276173157033,
+          "c_pan_fold_sd": 0.009212407139036113,
+          "category": "CS156 Baseline",
+          "graph_type": "none"
+        },
+        "XGBoost Cox (CS156)": {
+          "c_pan": 0.7792102849983203,
+          "c_pan_ci_lo": 0.75421678757227,
+          "c_pan_ci_hi": 0.8039093396923697,
+          "c_lgg": 0.7304606065373874,
+          "c_lgg_ci_lo": 0.6824053787270588,
+          "c_lgg_ci_hi": 0.7673269679049209,
+          "c_gbm": 0.5431629013079667,
+          "c_within_mean": 0.6368117539226771,
+          "logrank_p_pan": 1.1697757286537412e-42,
+          "logrank_p_lgg": 3.1955650038144235e-17,
+          "c_pan_fold_mean": 0.7840156745820372,
+          "c_pan_fold_sd": 0.01849994241954125,
+          "category": "CS156 Baseline",
+          "graph_type": "none"
+        },
+        "Tabular MLP (CS156)": {
+          "c_pan": 0.7782024859044316,
+          "c_pan_ci_lo": 0.7521792588200729,
+          "c_pan_ci_hi": 0.802815683566515,
+          "c_lgg": 0.7230263934232781,
+          "c_lgg_ci_lo": 0.6770497217876273,
+          "c_lgg_ci_hi": 0.7605095199344925,
+          "c_gbm": 0.5840665873959572,
+          "c_within_mean": 0.6535464904096177,
+          "logrank_p_pan": 1.271453435710697e-39,
+          "logrank_p_lgg": 2.4133808805475755e-13,
+          "c_pan_fold_mean": 0.7821700830762044,
+          "c_pan_fold_sd": 0.011268140243895672,
+          "category": "CS156 Baseline",
+          "graph_type": "none"
+        },
+        "Set Transformer (Complete Graph)": {
+          "c_pan": 0.7626042981269464,
+          "c_pan_ci_lo": 0.7386684277588819,
+          "c_pan_ci_hi": 0.7887729463902625,
+          "c_lgg": 0.7067025921409748,
+          "c_lgg_ci_lo": 0.6591392546662156,
+          "c_lgg_ci_hi": 0.7433619274420992,
+          "c_gbm": 0.5183115338882283,
+          "c_within_mean": 0.6125070630146014,
+          "logrank_p_pan": 1.9177024887113007e-36,
+          "logrank_p_lgg": 4.050885998988207e-12,
+          "c_pan_fold_mean": 0.7641496042760864,
+          "c_pan_fold_sd": 0.01790609931552132,
+          "category": "CS156 Complete Graph",
+          "graph_type": "real",
+          "arch": "set_transformer",
+          "readout": "aligned"
+        },
+        "ResGCN (Global Pool \u2014 Naive Readout)": {
+          "c_pan": 0.7346401430893128,
+          "c_pan_ci_lo": 0.7098299468839301,
+          "c_pan_ci_hi": 0.7584129216772004,
+          "c_lgg": 0.6713999134641859,
+          "c_lgg_ci_lo": 0.6271221969607733,
+          "c_lgg_ci_hi": 0.7102472592139093,
+          "c_gbm": 0.4379310344827586,
+          "c_within_mean": 0.5546654739734722,
+          "logrank_p_pan": 3.141529654496873e-31,
+          "logrank_p_lgg": 8.65182411393995e-09,
+          "c_pan_fold_mean": 0.7375155400266846,
+          "c_pan_fold_sd": 0.014543163087618546,
+          "category": "Readout Ablation",
+          "graph_type": "real",
+          "arch": "resgcn",
+          "readout": "global_pool"
+        },
+        "GCN (Real STRING PPI)": {
+          "c_pan": 0.7460527868822691,
+          "c_pan_ci_lo": 0.7190044441339699,
+          "c_pan_ci_hi": 0.7736428459222423,
+          "c_lgg": 0.6680171498249616,
+          "c_lgg_ci_lo": 0.6247889558186858,
+          "c_lgg_ci_hi": 0.7114072790610697,
+          "c_gbm": 0.5321046373365041,
+          "c_within_mean": 0.6000608935807329,
+          "logrank_p_pan": 2.333820890972425e-25,
+          "logrank_p_lgg": 4.085811004292249e-09,
+          "c_pan_fold_mean": 0.7503427637523467,
+          "c_pan_fold_sd": 0.0055930141374260865,
+          "category": "GNN (Real PPI)",
+          "graph_type": "real",
+          "arch": "gcn",
+          "readout": "aligned"
+        },
+        "ResGCN (Real STRING PPI)": {
+          "c_pan": 0.772382673119002,
+          "c_pan_ci_lo": 0.7470342637549087,
+          "c_pan_ci_hi": 0.7998932956063224,
+          "c_lgg": 0.7077252881249263,
+          "c_lgg_ci_lo": 0.6601292019481249,
+          "c_lgg_ci_hi": 0.7462548588866874,
+          "c_gbm": 0.5832342449464922,
+          "c_within_mean": 0.6454797665357093,
+          "logrank_p_pan": 4.2576156086090435e-37,
+          "logrank_p_lgg": 1.7446949253413994e-13,
+          "c_pan_fold_mean": 0.7717373332986004,
+          "c_pan_fold_sd": 0.014406802465655958,
+          "category": "GNN (Real PPI)",
+          "graph_type": "real",
+          "arch": "resgcn",
+          "readout": "aligned"
+        },
+        "GraphSAGE (Real STRING PPI)": {
+          "c_pan": 0.7671984093117005,
+          "c_pan_ci_lo": 0.7416453540927969,
+          "c_pan_ci_hi": 0.7942997038146585,
+          "c_lgg": 0.7104983676198717,
+          "c_lgg_ci_lo": 0.6641420617779523,
+          "c_lgg_ci_hi": 0.7475948257609205,
+          "c_gbm": 0.5483947681331748,
+          "c_within_mean": 0.6294465678765233,
+          "logrank_p_pan": 6.803366491754e-41,
+          "logrank_p_lgg": 1.391487121203003e-10,
+          "c_pan_fold_mean": 0.7681903630199676,
+          "c_pan_fold_sd": 0.013333162525874496,
+          "category": "GNN (Real PPI)",
+          "graph_type": "real",
+          "arch": "sage",
+          "readout": "aligned"
+        },
+        "GATv2 (Real STRING PPI)": {
+          "c_pan": 0.7726732097947177,
+          "c_pan_ci_lo": 0.7466523291794223,
+          "c_pan_ci_hi": 0.7994614571092831,
+          "c_lgg": 0.7096330094796051,
+          "c_lgg_ci_lo": 0.662677318344784,
+          "c_lgg_ci_hi": 0.748772666667679,
+          "c_gbm": 0.5900118906064209,
+          "c_within_mean": 0.649822450043013,
+          "logrank_p_pan": 2.493931462937088e-41,
+          "logrank_p_lgg": 3.113170886035959e-11,
+          "c_pan_fold_mean": 0.7748754924751831,
+          "c_pan_fold_sd": 0.009989007996730534,
+          "category": "GNN (Real PPI)",
+          "graph_type": "real",
+          "arch": "gatv2",
+          "readout": "aligned"
+        },
+        "GCN (Rewired Degree-Preserving Null)": {
+          "c_pan": 0.7545691431891848,
+          "c_pan_ci_lo": 0.7302692682788285,
+          "c_pan_ci_hi": 0.7808587426214223,
+          "c_lgg": 0.7005860834677261,
+          "c_lgg_ci_lo": 0.655090638788935,
+          "c_lgg_ci_hi": 0.736727583817803,
+          "c_gbm": 0.4875148632580262,
+          "c_within_mean": 0.5940504733628762,
+          "logrank_p_pan": 2.832423215231632e-36,
+          "logrank_p_lgg": 3.5825847710125244e-12,
+          "c_pan_fold_mean": 0.7594815336965913,
+          "c_pan_fold_sd": 0.014209257339282171,
+          "category": "Null Graph Control",
+          "graph_type": "rewired",
+          "arch": "gcn",
+          "readout": "aligned"
+        },
+        "GCN (Erdos-Renyi Random Null)": {
+          "c_pan": 0.7500385869022435,
+          "c_pan_ci_lo": 0.7228458665744896,
+          "c_pan_ci_hi": 0.7774807325213701,
+          "c_lgg": 0.6831805845100893,
+          "c_lgg_ci_lo": 0.6353502175614757,
+          "c_lgg_ci_hi": 0.7218022736761494,
+          "c_gbm": 0.520332936979786,
+          "c_within_mean": 0.6017567607449377,
+          "logrank_p_pan": 2.115983879171577e-34,
+          "logrank_p_lgg": 6.471958457221053e-10,
+          "c_pan_fold_mean": 0.7516797424681205,
+          "c_pan_fold_sd": 0.018718691355597287,
+          "category": "Null Graph Control",
+          "graph_type": "random_er",
+          "arch": "gcn",
+          "readout": "aligned"
+        },
+        "GCN (Identity No-Edge Null)": {
+          "c_pan": 0.762967468971591,
+          "c_pan_ci_lo": 0.7356086115848446,
+          "c_pan_ci_hi": 0.7917308219869719,
+          "c_lgg": 0.6975769972072533,
+          "c_lgg_ci_lo": 0.6513386591377917,
+          "c_lgg_ci_hi": 0.7364412246669092,
+          "c_gbm": 0.558858501783591,
+          "c_within_mean": 0.6282177494954222,
+          "logrank_p_pan": 9.198279754604517e-40,
+          "logrank_p_lgg": 5.744339985305717e-10,
+          "c_pan_fold_mean": 0.7675426389980212,
+          "c_pan_fold_sd": 0.016160443797234855,
+          "category": "Null Graph Control",
+          "graph_type": "no_edge",
+          "arch": "gcn",
+          "readout": "aligned"
+        },
+        "ResGCN (Rewired Degree-Preserving Null)": {
+          "c_pan": 0.7724916243723954,
+          "c_pan_ci_lo": 0.748089470653667,
+          "c_pan_ci_hi": 0.7990048008706955,
+          "c_lgg": 0.7153955080045628,
+          "c_lgg_ci_lo": 0.6668335735757669,
+          "c_lgg_ci_hi": 0.7523903929059911,
+          "c_gbm": 0.5586206896551724,
+          "c_within_mean": 0.6370080988298676,
+          "logrank_p_pan": 3.385327969690158e-38,
+          "logrank_p_lgg": 2.933789057455443e-13,
+          "c_pan_fold_mean": 0.7746191674105138,
+          "c_pan_fold_sd": 0.011640955081436873,
+          "category": "Null Graph Control",
+          "graph_type": "rewired",
+          "arch": "resgcn",
+          "readout": "aligned"
+        },
+        "ResGCN (Identity No-Edge Null)": {
+          "c_pan": 0.7646380548569561,
+          "c_pan_ci_lo": 0.7392938822048912,
+          "c_pan_ci_hi": 0.7914080080099082,
+          "c_lgg": 0.6971836525980412,
+          "c_lgg_ci_lo": 0.6517474509088091,
+          "c_lgg_ci_hi": 0.7376246439287243,
+          "c_gbm": 0.5746730083234245,
+          "c_within_mean": 0.6359283304607328,
+          "logrank_p_pan": 1.175558694442443e-41,
+          "logrank_p_lgg": 7.218826127455842e-09,
+          "c_pan_fold_mean": 0.7674130009571783,
+          "c_pan_fold_sd": 0.012802216875971047,
+          "category": "Null Graph Control",
+          "graph_type": "no_edge",
+          "arch": "resgcn",
+          "readout": "aligned"
+        },
+        "GATv2 (Rewired Degree-Preserving Null)": {
+          "c_pan": 0.7746888079824952,
+          "c_pan_ci_lo": 0.7479578577393315,
+          "c_pan_ci_hi": 0.8025060017482577,
+          "c_lgg": 0.7178145773512175,
+          "c_lgg_ci_lo": 0.6699266263538288,
+          "c_lgg_ci_hi": 0.7563378970881053,
+          "c_gbm": 0.579191438763377,
+          "c_within_mean": 0.6485030080572972,
+          "logrank_p_pan": 1.3547002610631648e-43,
+          "logrank_p_lgg": 2.794667475825415e-12,
+          "c_pan_fold_mean": 0.7777876977048184,
+          "c_pan_fold_sd": 0.012996434610594217,
+          "category": "Null Graph Control",
+          "graph_type": "rewired",
+          "arch": "gatv2",
+          "readout": "aligned"
+        },
+        "GATv2 (Identity No-Edge Null)": {
+          "c_pan": 0.7697042881397481,
+          "c_pan_ci_lo": 0.7435072538904856,
+          "c_pan_ci_hi": 0.7954252546601949,
+          "c_lgg": 0.7154741769264052,
+          "c_lgg_ci_lo": 0.6683719774847673,
+          "c_lgg_ci_hi": 0.7545243800105289,
+          "c_gbm": 0.5461355529131986,
+          "c_within_mean": 0.6308048649198019,
+          "logrank_p_pan": 3.2160293821054433e-43,
+          "logrank_p_lgg": 1.908467245196585e-11,
+          "c_pan_fold_mean": 0.7716984627069965,
+          "c_pan_fold_sd": 0.013164450309735884,
+          "category": "Null Graph Control",
+          "graph_type": "no_edge",
+          "arch": "gatv2",
+          "readout": "aligned"
+        },
+        "GraphSAGE (Rewired Degree-Preserving Null)": {
+          "c_pan": 0.769223086770594,
+          "c_pan_ci_lo": 0.741277969864833,
+          "c_pan_ci_hi": 0.796209467458279,
+          "c_lgg": 0.7181095858081264,
+          "c_lgg_ci_lo": 0.6713490745067262,
+          "c_lgg_ci_hi": 0.7566718543013693,
+          "c_gbm": 0.5268727705112961,
+          "c_within_mean": 0.6224911781597113,
+          "logrank_p_pan": 2.4131926436366186e-38,
+          "logrank_p_lgg": 8.584040478460127e-13,
+          "c_pan_fold_mean": 0.7685773195075226,
+          "c_pan_fold_sd": 0.015216840317451763,
+          "category": "Null Graph Control",
+          "graph_type": "rewired",
+          "arch": "sage",
+          "readout": "aligned"
+        },
+        "GraphSAGE (Identity No-Edge Null)": {
+          "c_pan": 0.7686783305036272,
+          "c_pan_ci_lo": 0.7432105392523235,
+          "c_pan_ci_hi": 0.7945477699809813,
+          "c_lgg": 0.7167132124454234,
+          "c_lgg_ci_lo": 0.6667517276616697,
+          "c_lgg_ci_hi": 0.7562252285667992,
+          "c_gbm": 0.5336504161712248,
+          "c_within_mean": 0.6251818143083241,
+          "logrank_p_pan": 4.442981854921191e-38,
+          "logrank_p_lgg": 6.250940909269889e-12,
+          "c_pan_fold_mean": 0.7695123221116401,
+          "c_pan_fold_sd": 0.01612166070699102,
+          "category": "Null Graph Control",
+          "graph_type": "no_edge",
+          "arch": "sage",
+          "readout": "aligned"
+        }
+      },
+      "gamma_topo": {
+        "GCN": {
+          "gamma_pan": -0.5034889962426208,
+          "gamma_lgg": -1.1017964071856288,
+          "gamma_gbm": 1.6666666666666639,
+          "delta_real_vs_rewired_pan": -0.008516356306915718,
+          "delta_real_vs_rewired_lgg": -0.032568933642764475,
+          "delta_real_vs_rewired_gbm": 0.04458977407847797
+        },
+        "ResGCN": {
+          "gamma_pan": -0.014067995310669372,
+          "gamma_lgg": -0.7276119402984957,
+          "gamma_gbm": 2.875000000000008,
+          "delta_real_vs_rewired_pan": -0.00010895125339338563,
+          "delta_real_vs_rewired_lgg": -0.007670219879636453,
+          "delta_real_vs_rewired_gbm": 0.02461355529131981
+        },
+        "GATv2": {
+          "gamma_pan": -0.6788990825688207,
+          "gamma_lgg": -1.4006734006734023,
+          "gamma_gbm": 0.24661246612465987,
+          "delta_real_vs_rewired_pan": -0.002015598187777523,
+          "delta_real_vs_rewired_lgg": -0.008181567871612394,
+          "delta_real_vs_rewired_gbm": 0.010820451843043921
+        },
+        "GraphSAGE": {
+          "gamma_pan": -1.368098159509146,
+          "gamma_lgg": -1.2246835443037931,
+          "gamma_gbm": 1.459677419354841,
+          "delta_real_vs_rewired_pan": -0.0020246774588935645,
+          "delta_real_vs_rewired_lgg": -0.00761121818825472,
+          "delta_real_vs_rewired_gbm": 0.021521997621878675
+        }
+      }
+    }
+  },
+  "idh": {
+    "models": {
+      "PCA + L2 Logistic (CS156)": {
+        "auroc": 0.9983094098883573,
+        "bal_acc": 0.9839340776182881,
+        "macro_f1": 0.9829428492604146,
+        "auroc_lgg": 0.9963725594793555,
+        "auroc_gbm": 1.0,
+        "category": "CS156 Baseline"
+      },
+      "RBF SVM (CS156)": {
+        "auroc": 0.9979053694843169,
+        "bal_acc": 0.9740191387559809,
+        "macro_f1": 0.9759715994020927,
+        "auroc_lgg": 0.9959991464845834,
+        "auroc_gbm": 0.9962686567164178,
+        "category": "CS156 Baseline"
+      },
+      "XGBoost (CS156)": {
+        "auroc": 0.9975013290802764,
+        "bal_acc": 0.961371610845295,
+        "macro_f1": 0.9623199369246505,
+        "auroc_lgg": 0.9958391123439667,
+        "auroc_gbm": 0.9888059701492538,
+        "category": "CS156 Baseline"
+      },
+      "Tabular MLP (CS156)": {
+        "auroc": 0.9928548644338119,
+        "bal_acc": 0.9635938330675173,
+        "macro_f1": 0.9640698964644651,
+        "auroc_lgg": 0.983969913581564,
+        "auroc_gbm": 0.9950248756218906,
+        "category": "CS156 Baseline"
+      },
+      "Set Transformer (Complete Graph)": {
+        "auroc": 0.9954492291334397,
+        "bal_acc": 0.966842105263158,
+        "macro_f1": 0.9658856985208294,
+        "auroc_lgg": 0.9904779686333084,
+        "auroc_gbm": 0.9950248756218906,
+        "category": "CS156 Complete Graph"
+      },
+      "GCN (Real STRING PPI)": {
+        "auroc": 0.9674641148325359,
+        "bal_acc": 0.9126634768740032,
+        "macro_f1": 0.9071904138312921,
+        "auroc_lgg": 0.9405739891176784,
+        "auroc_gbm": 0.8009950248756219,
+        "category": "GNN (Real PPI)"
+      },
+      "ResGCN (Real STRING PPI)": {
+        "auroc": 0.9960446570972887,
+        "bal_acc": 0.9760712387028176,
+        "macro_f1": 0.9760712387028176,
+        "auroc_lgg": 0.9909047263416195,
+        "auroc_gbm": 1.0,
+        "category": "GNN (Real PPI)"
+      },
+      "GraphSAGE (Real STRING PPI)": {
+        "auroc": 0.9969484316852738,
+        "bal_acc": 0.9784635832004254,
+        "macro_f1": 0.9794472383225367,
+        "auroc_lgg": 0.9932785660941,
+        "auroc_gbm": 0.9962686567164178,
+        "category": "GNN (Real PPI)"
+      },
+      "GATv2 (Real STRING PPI)": {
+        "auroc": 0.9958107389686337,
+        "bal_acc": 0.9683785220627326,
+        "macro_f1": 0.970791860946706,
+        "auroc_lgg": 0.991411501120239,
+        "auroc_gbm": 0.9962686567164178,
+        "category": "GNN (Real PPI)"
+      },
+      "GATv2 (Rewired Degree-Preserving Null)": {
+        "auroc": 0.996087187666135,
+        "bal_acc": 0.961371610845295,
+        "macro_f1": 0.9623199369246505,
+        "auroc_lgg": 0.9919716206123973,
+        "auroc_gbm": 0.9950248756218906,
+        "category": "Null Graph Control"
+      },
+      "GATv2 (Identity No-Edge Null)": {
+        "auroc": 0.9961084529505582,
+        "bal_acc": 0.965130249867092,
+        "macro_f1": 0.968974501940769,
+        "auroc_lgg": 0.9920249653259362,
+        "auroc_gbm": 0.9937810945273632,
+        "category": "Null Graph Control"
+      }
+    },
+    "gamma_topo_gatv2": 0.9285714285715351
+  },
+  "learning_curves": {
+    "Set Transformer (Complete Graph)": [
+      {
+        "epoch": 4,
+        "train_loss": 3.2870238423347473,
+        "val_loss": 3.3521275520324707,
+        "val_metric": 0.7726601437091853
+      },
+      {
+        "epoch": 8,
+        "train_loss": 3.1351457595825196,
+        "val_loss": 3.4095338344573975,
+        "val_metric": 0.7728214630039544
+      },
+      {
+        "epoch": 12,
+        "train_loss": 2.9882031440734864,
+        "val_loss": 3.4490912914276124,
+        "val_metric": 0.7792799918731415
+      },
+      {
+        "epoch": 16,
+        "train_loss": 2.9164142370224,
+        "val_loss": 3.5003623485565187,
+        "val_metric": 0.7744195176687932
+      },
+      {
+        "epoch": 20,
+        "train_loss": 2.834152430295944,
+        "val_loss": 3.5471227169036865,
+        "val_metric": 0.773774074484457
+      },
+      {
+        "epoch": 24,
+        "train_loss": 2.8075142920017244,
+        "val_loss": 3.572175073623657,
+        "val_metric": 0.7734175929695982
+      },
+      {
+        "epoch": 28,
+        "train_loss": 2.7878393828868866,
+        "val_loss": 3.573758268356323,
+        "val_metric": 0.7740137767645978
+      },
+      {
+        "epoch": 30,
+        "train_loss": 2.7544698476791383,
+        "val_loss": 3.5731350898742678,
+        "val_metric": 0.7742813987961832
+      }
+    ],
+    "GCN (Real STRING PPI)": [
+      {
+        "epoch": 4,
+        "train_loss": 3.6129704236984255,
+        "val_loss": 3.509253740310669,
+        "val_metric": 0.7183855125692077
+      },
+      {
+        "epoch": 8,
+        "train_loss": 3.4754855751991274,
+        "val_loss": 3.4308798789978026,
+        "val_metric": 0.7511057492237626
+      },
+      {
+        "epoch": 12,
+        "train_loss": 3.414608561992645,
+        "val_loss": 3.420961380004883,
+        "val_metric": 0.7600471980414149
+      },
+      {
+        "epoch": 16,
+        "train_loss": 3.4292710781097413,
+        "val_loss": 3.401777219772339,
+        "val_metric": 0.7616387617395667
+      },
+      {
+        "epoch": 20,
+        "train_loss": 3.3460929155349732,
+        "val_loss": 3.4138137340545653,
+        "val_metric": 0.759026633602421
+      },
+      {
+        "epoch": 24,
+        "train_loss": 3.3364192485809325,
+        "val_loss": 3.414178419113159,
+        "val_metric": 0.757165079617885
+      },
+      {
+        "epoch": 28,
+        "train_loss": 3.352953279018402,
+        "val_loss": 3.413626480102539,
+        "val_metric": 0.7589631746137819
+      },
+      {
+        "epoch": 30,
+        "train_loss": 3.337947905063629,
+        "val_loss": 3.41298565864563,
+        "val_metric": 0.7589747745092741
+      }
+    ],
+    "ResGCN (Real STRING PPI)": [
+      {
+        "epoch": 4,
+        "train_loss": 3.3285631775856017,
+        "val_loss": 3.3429697513580323,
+        "val_metric": 0.7794730102814842
+      },
+      {
+        "epoch": 8,
+        "train_loss": 3.186688667535782,
+        "val_loss": 3.396987771987915,
+        "val_metric": 0.774139935267355
+      },
+      {
+        "epoch": 12,
+        "train_loss": 3.0215604305267334,
+        "val_loss": 3.4092769622802734,
+        "val_metric": 0.773721114091707
+      },
+      {
+        "epoch": 16,
+        "train_loss": 2.9492844343185425,
+        "val_loss": 3.474806308746338,
+        "val_metric": 0.772344076787929
+      },
+      {
+        "epoch": 20,
+        "train_loss": 2.837393510341644,
+        "val_loss": 3.483774757385254,
+        "val_metric": 0.7719219992280815
+      },
+      {
+        "epoch": 24,
+        "train_loss": 2.7788750350475313,
+        "val_loss": 3.5183522701263428,
+        "val_metric": 0.7719714061742389
+      },
+      {
+        "epoch": 28,
+        "train_loss": 2.818814307451248,
+        "val_loss": 3.5210997581481935,
+        "val_metric": 0.7720920658224447
+      },
+      {
+        "epoch": 30,
+        "train_loss": 2.8081135153770447,
+        "val_loss": 3.521090030670166,
+        "val_metric": 0.7720987414900115
+      }
+    ],
+    "GraphSAGE (Real STRING PPI)": [
+      {
+        "epoch": 4,
+        "train_loss": 3.3121771931648256,
+        "val_loss": 3.387467956542969,
+        "val_metric": 0.7709862066572212
+      },
+      {
+        "epoch": 8,
+        "train_loss": 3.1884060502052307,
+        "val_loss": 3.3765695571899412,
+        "val_metric": 0.7727232996312144
+      },
+      {
+        "epoch": 12,
+        "train_loss": 3.0798482239246368,
+        "val_loss": 3.3735544204711916,
+        "val_metric": 0.7765120178636299
+      },
+      {
+        "epoch": 16,
+        "train_loss": 3.000270867347717,
+        "val_loss": 3.4159634113311768,
+        "val_metric": 0.776815771900828
+      },
+      {
+        "epoch": 20,
+        "train_loss": 2.893162816762924,
+        "val_loss": 3.427307891845703,
+        "val_metric": 0.7769294223351337
+      },
+      {
+        "epoch": 24,
+        "train_loss": 2.887080508470535,
+        "val_loss": 3.447015905380249,
+        "val_metric": 0.7770829461003843
+      },
+      {
+        "epoch": 28,
+        "train_loss": 2.8745380699634553,
+        "val_loss": 3.4422080516815186,
+        "val_metric": 0.777693425759618
+      },
+      {
+        "epoch": 30,
+        "train_loss": 2.8642365396022798,
+        "val_loss": 3.4417726516723635,
+        "val_metric": 0.7776958307307327
+      }
+    ],
+    "GATv2 (Real STRING PPI)": [
+      {
+        "epoch": 4,
+        "train_loss": 3.297674071788788,
+        "val_loss": 3.3541234493255616,
+        "val_metric": 0.7751719734717379
+      },
+      {
+        "epoch": 8,
+        "train_loss": 3.163044995069504,
+        "val_loss": 3.372623825073242,
+        "val_metric": 0.7729384474604319
+      },
+      {
+        "epoch": 12,
+        "train_loss": 3.0086742460727693,
+        "val_loss": 3.42091851234436,
+        "val_metric": 0.7764583059409205
+      },
+      {
+        "epoch": 16,
+        "train_loss": 2.9443123936653137,
+        "val_loss": 3.4887126445770265,
+        "val_metric": 0.7718358473063195
+      },
+      {
+        "epoch": 20,
+        "train_loss": 2.8398594498634337,
+        "val_loss": 3.515206003189087,
+        "val_metric": 0.7700473761212756
+      },
+      {
+        "epoch": 24,
+        "train_loss": 2.782880198955536,
+        "val_loss": 3.5532559871673586,
+        "val_metric": 0.770689266873399
+      },
+      {
+        "epoch": 28,
+        "train_loss": 2.7785400271415712,
+        "val_loss": 3.5654939651489257,
+        "val_metric": 0.7708588622565953
+      },
+      {
+        "epoch": 30,
+        "train_loss": 2.744056761264801,
+        "val_loss": 3.5660982608795164,
+        "val_metric": 0.7709605498006467
+      }
+    ]
+  },
+  "paired_tests": {
+    "ResGCN (Real STRING PPI) vs ResGCN (Global Pool \u2014 Naive Readout)": {
+      "delta_c": 0.03774253002968919,
+      "ci_lo": 0.016332732593322328,
+      "ci_hi": 0.058157581713477007,
+      "p_value": 0.0
+    },
+    "ResGCN (Real STRING PPI) vs ResGCN (Rewired Degree-Preserving Null)": {
+      "delta_c": -0.00010895125339338563,
+      "ci_lo": -0.005719499326603347,
+      "ci_hi": 0.005440492337075591,
+      "p_value": 0.9925
+    },
+    "ResGCN (Real STRING PPI) vs Tabular MLP (CS156)": {
+      "delta_c": -0.0058198127854296455,
+      "ci_lo": -0.018101460685032367,
+      "ci_hi": 0.006370152906810201,
+      "p_value": 0.33
+    },
+    "GATv2 (Real STRING PPI) vs GATv2 (Rewired Degree-Preserving Null)": {
+      "delta_c": -0.002015598187777523,
+      "ci_lo": -0.008627547903595555,
+      "ci_hi": 0.0038466212489319655,
+      "p_value": 0.5525
+    },
+    "GATv2 (Real STRING PPI) vs Set Transformer (Complete Graph)": {
+      "delta_c": 0.010068911667771241,
+      "ci_lo": 0.0015550017451087751,
+      "ci_hi": 0.019249769960056423,
+      "p_value": 0.02
+    },
+    "GraphSAGE (Real STRING PPI) vs GraphSAGE (Rewired Degree-Preserving Null)": {
+      "delta_c": -0.0020246774588935645,
+      "ci_lo": -0.010446868628142892,
+      "ci_hi": 0.006398341352247854,
+      "p_value": 0.5925
+    },
+    "GCN (Real STRING PPI) vs GCN (Rewired Degree-Preserving Null)": {
+      "delta_c": -0.008516356306915718,
+      "ci_lo": -0.021692365971664202,
+      "ci_hi": 0.005241012039944951,
+      "p_value": 0.2125
+    }
+  },
+  "elapsed_sec": 319.6
+}

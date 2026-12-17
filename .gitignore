@@ -26,5 +26,6 @@ pipeline1/notebooks/first_pipeline_full_writeup.ipynb
 
 photos/
 pipeline2/data_private/
+pipeline3/data_private/
 pipeline1_local_backup/
 *.zip

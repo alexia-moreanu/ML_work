@@ -1,0 +1,874 @@
+{
+  "mode": "quick",
+  "device": "cpu",
+  "pathway_attention_audit": {
+    "top_20_edges": [
+      {
+        "gene_a": "IDH1",
+        "gene_b": "MGMT",
+        "attention": 0.38814011216163635,
+        "both_drivers": true,
+        "any_driver": true,
+        "pathways_a": [
+          "WHO Glioma Driver"
+        ],
+        "pathways_b": [
+          "WHO Glioma Driver"
+        ]
+      },
+      {
+        "gene_a": "IDH1",
+        "gene_b": "IDH2",
+        "attention": 0.38084032386541367,
+        "both_drivers": true,
+        "any_driver": true,
+        "pathways_a": [
+          "WHO Glioma Driver"
+        ],
+        "pathways_b": [
+          "WHO Glioma Driver"
+        ]
+      },
+      {
+        "gene_a": "IDH1",
+        "gene_b": "TET2",
+        "attention": 0.29272210597991943,
+        "both_drivers": true,
+        "any_driver": true,
+        "pathways_a": [
+          "WHO Glioma Driver"
+        ],
+        "pathways_b": [
+          "WHO Glioma Driver"
+        ]
+      },
+      {
+        "gene_a": "ERBB2",
+        "gene_b": "TREM2",
+        "attention": 0.2812180407345295,
+        "both_drivers": false,
+        "any_driver": true,
+        "pathways_a": [
+          "HIF-1 hypoxia & angiogenesis"
+        ],
+        "pathways_b": [
+          "WHO Glioma Driver"
+        ]
+      },
+      {
+        "gene_a": "DNMT3A",
+        "gene_b": "TET2",
+        "attention": 0.27116307616233826,
+        "both_drivers": true,
+        "any_driver": true,
+        "pathways_a": [
+          "WHO Glioma Driver"
+        ],
+        "pathways_b": [
+          "WHO Glioma Driver"
+        ]
+      },
+      {
+        "gene_a": "ATRX",
+        "gene_b": "EZH2",
+        "attention": 0.21485605463385582,
+        "both_drivers": true,
+        "any_driver": true,
+        "pathways_a": [
+          "Cell cycle",
+          "WHO Glioma Driver"
+        ],
+        "pathways_b": [
+          "WHO Glioma Driver"
+        ]
+      },
+      {
+        "gene_a": "CSF1R",
+        "gene_b": "PIK3R1",
+        "attention": 0.20203831978142262,
+        "both_drivers": true,
+        "any_driver": true,
+        "pathways_a": [
+          "WHO Glioma Driver"
+        ],
+        "pathways_b": [
+          "Glioma",
+          "HIF-1 hypoxia & angiogenesis",
+          "WHO Glioma Driver"
+        ]
+      },
+      {
+        "gene_a": "CSF1R",
+        "gene_b": "GRB2",
+        "attention": 0.17943711020052433,
+        "both_drivers": false,
+        "any_driver": true,
+        "pathways_a": [
+          "WHO Glioma Driver"
+        ],
+        "pathways_b": [
+          "Glioma"
+        ]
+      },
+      {
+        "gene_a": "CD274",
+        "gene_b": "CTLA4",
+        "attention": 0.1789003387093544,
+        "both_drivers": true,
+        "any_driver": true,
+        "pathways_a": [
+          "WHO Glioma Driver"
+        ],
+        "pathways_b": [
+          "WHO Glioma Driver"
+        ]
+      },
+      {
+        "gene_a": "CCL2",
+        "gene_b": "IL10",
+        "attention": 0.1769508421421051,
+        "both_drivers": true,
+        "any_driver": true,
+        "pathways_a": [
+          "WHO Glioma Driver"
+        ],
+        "pathways_b": [
+          "WHO Glioma Driver"
+        ]
+      },
+      {
+        "gene_a": "ATRX",
+        "gene_b": "TP53",
+        "attention": 0.17280500195920467,
+        "both_drivers": true,
+        "any_driver": true,
+        "pathways_a": [
+          "Cell cycle",
+          "WHO Glioma Driver"
+        ],
+        "pathways_b": [
+          "Glioma",
+          "p53 signaling",
+          "Cell cycle",
+          "WHO Glioma Driver"
+        ]
+      },
+      {
+        "gene_a": "CD274",
+        "gene_b": "PDCD1",
+        "attention": 0.1647624894976616,
+        "both_drivers": true,
+        "any_driver": true,
+        "pathways_a": [
+          "WHO Glioma Driver"
+        ],
+        "pathways_b": [
+          "WHO Glioma Driver"
+        ]
+      },
+      {
+        "gene_a": "CTLA4",
+        "gene_b": "IL10",
+        "attention": 0.16358280926942825,
+        "both_drivers": true,
+        "any_driver": true,
+        "pathways_a": [
+          "WHO Glioma Driver"
+        ],
+        "pathways_b": [
+          "WHO Glioma Driver"
+        ]
+      },
+      {
+        "gene_a": "EZH2",
+        "gene_b": "MYCN",
+        "attention": 0.16278841346502304,
+        "both_drivers": true,
+        "any_driver": true,
+        "pathways_a": [
+          "WHO Glioma Driver"
+        ],
+        "pathways_b": [
+          "WHO Glioma Driver"
+        ]
+      },
+      {
+        "gene_a": "HDAC1",
+        "gene_b": "SOX2",
+        "attention": 0.15648273564875126,
+        "both_drivers": false,
+        "any_driver": true,
+        "pathways_a": [
+          "Cell cycle"
+        ],
+        "pathways_b": [
+          "WHO Glioma Driver"
+        ]
+      },
+      {
+        "gene_a": "MSH6",
+        "gene_b": "PMS2",
+        "attention": 0.14808687567710876,
+        "both_drivers": true,
+        "any_driver": true,
+        "pathways_a": [
+          "WHO Glioma Driver"
+        ],
+        "pathways_b": [
+          "WHO Glioma Driver"
+        ]
+      },
+      {
+        "gene_a": "CD274",
+        "gene_b": "GSK3B",
+        "attention": 0.1476149521768093,
+        "both_drivers": false,
+        "any_driver": true,
+        "pathways_a": [
+          "WHO Glioma Driver"
+        ],
+        "pathways_b": [
+          "Cell cycle"
+        ]
+      },
+      {
+        "gene_a": "MLH1",
+        "gene_b": "PMS2",
+        "attention": 0.14469417557120323,
+        "both_drivers": true,
+        "any_driver": true,
+        "pathways_a": [
+          "WHO Glioma Driver"
+        ],
+        "pathways_b": [
+          "WHO Glioma Driver"
+        ]
+      },
+      {
+        "gene_a": "CTLA4",
+        "gene_b": "PDCD1",
+        "attention": 0.14248698204755783,
+        "both_drivers": true,
+        "any_driver": true,
+        "pathways_a": [
+          "WHO Glioma Driver"
+        ],
+        "pathways_b": [
+          "WHO Glioma Driver"
+        ]
+      },
+      {
+        "gene_a": "MYCN",
+        "gene_b": "TP53",
+        "attention": 0.1353189297951758,
+        "both_drivers": true,
+        "any_driver": true,
+        "pathways_a": [
+          "WHO Glioma Driver"
+        ],
+        "pathways_b": [
+          "Glioma",
+          "p53 signaling",
+          "Cell cycle",
+          "WHO Glioma Driver"
+        ]
+      }
+    ],
+    "top_20_genes": [
+      {
+        "gene": "IDH1",
+        "weight": 0.007241147104650736,
+        "is_driver": true,
+        "pathways": [
+          "WHO Glioma Driver"
+        ]
+      },
+      {
+        "gene": "MET",
+        "weight": 0.007140344474464655,
+        "is_driver": true,
+        "pathways": [
+          "WHO Glioma Driver"
+        ]
+      },
+      {
+        "gene": "NOS3",
+        "weight": 0.007082966156303883,
+        "is_driver": false,
+        "pathways": [
+          "HIF-1 hypoxia & angiogenesis"
+        ]
+      },
+      {
+        "gene": "ATRX",
+        "weight": 0.007011388428509235,
+        "is_driver": true,
+        "pathways": [
+          "Cell cycle",
+          "WHO Glioma Driver"
+        ]
+      },
+      {
+        "gene": "CUL1",
+        "weight": 0.007003960199654102,
+        "is_driver": false,
+        "pathways": [
+          "Cell cycle"
+        ]
+      },
+      {
+        "gene": "EZH2",
+        "weight": 0.006966239307075739,
+        "is_driver": true,
+        "pathways": [
+          "WHO Glioma Driver"
+        ]
+      },
+      {
+        "gene": "CDK6",
+        "weight": 0.006944907363504171,
+        "is_driver": true,
+        "pathways": [
+          "Glioma",
+          "p53 signaling",
+          "Cell cycle",
+          "WHO Glioma Driver"
+        ]
+      },
+      {
+        "gene": "TP53",
+        "weight": 0.006929719354957342,
+        "is_driver": true,
+        "pathways": [
+          "Glioma",
+          "p53 signaling",
+          "Cell cycle",
+          "WHO Glioma Driver"
+        ]
+      },
+      {
+        "gene": "BRAF",
+        "weight": 0.006875174585729837,
+        "is_driver": true,
+        "pathways": [
+          "Glioma",
+          "WHO Glioma Driver"
+        ]
+      },
+      {
+        "gene": "PIK3R2",
+        "weight": 0.006869262550026178,
+        "is_driver": false,
+        "pathways": [
+          "Glioma",
+          "HIF-1 hypoxia & angiogenesis"
+        ]
+      },
+      {
+        "gene": "EGFR",
+        "weight": 0.006865614093840122,
+        "is_driver": true,
+        "pathways": [
+          "Glioma",
+          "HIF-1 hypoxia & angiogenesis",
+          "WHO Glioma Driver"
+        ]
+      },
+      {
+        "gene": "PMS2",
+        "weight": 0.006841494236141443,
+        "is_driver": true,
+        "pathways": [
+          "WHO Glioma Driver"
+        ]
+      },
+      {
+        "gene": "CDC6",
+        "weight": 0.006828746292740107,
+        "is_driver": false,
+        "pathways": [
+          "Cell cycle"
+        ]
+      },
+      {
+        "gene": "YWHAZ",
+        "weight": 0.006825115531682968,
+        "is_driver": false,
+        "pathways": [
+          "Cell cycle"
+        ]
+      },
+      {
+        "gene": "MCM4",
+        "weight": 0.006817486137151718,
+        "is_driver": false,
+        "pathways": [
+          "Cell cycle"
+        ]
+      },
+      {
+        "gene": "ANAPC5",
+        "weight": 0.0068084499798715115,
+        "is_driver": false,
+        "pathways": [
+          "Cell cycle"
+        ]
+      },
+      {
+        "gene": "E2F1",
+        "weight": 0.006802970077842474,
+        "is_driver": false,
+        "pathways": [
+          "Glioma",
+          "Cell cycle"
+        ]
+      },
+      {
+        "gene": "PRKCA",
+        "weight": 0.006796462927013636,
+        "is_driver": false,
+        "pathways": [
+          "Glioma",
+          "HIF-1 hypoxia & angiogenesis"
+        ]
+      },
+      {
+        "gene": "YWHAB",
+        "weight": 0.006789551582187414,
+        "is_driver": false,
+        "pathways": [
+          "Cell cycle"
+        ]
+      },
+      {
+        "gene": "CCND2",
+        "weight": 0.0067814490757882595,
+        "is_driver": false,
+        "pathways": [
+          "p53 signaling",
+          "Cell cycle"
+        ]
+      }
+    ],
+    "driver_edge_mean_attn": 0.0519173641518773,
+    "background_edge_mean_attn": 0.045615884815727856,
+    "driver_edge_enrichment_p": 0.9185534069512806,
+    "driver_gene_mean_readout_w": 0.006672846525907517,
+    "background_gene_mean_readout_w": 0.006662546698417929,
+    "driver_gene_enrichment_p": 0.5813071450418292,
+    "attn_entropy_real": 2.8046,
+    "attn_entropy_rewired": 2.8056
+  },
+  "cox_f3_ablation": {
+    "exact_breslow_cox": {
+      "c_pan": 0.7669714275337975,
+      "c_lgg": 0.7082759705778232,
+      "c_gbm": 0.5657550535077289
+    },
+    "unsorted_coxloss2_buggy": {
+      "c_pan": 0.7611152976639035,
+      "c_lgg": 0.6932502065059198,
+      "c_gbm": 0.58525564803805
+    },
+    "delta_pan": 0.005856129869894033
+  },
+  "oversmoothing": {
+    "pathway": [
+      {
+        "arch": "gcn",
+        "depth": 1,
+        "c_index_mean": 0.7494669323042438,
+        "c_index_sd": 0.01060053554311019,
+        "dirichlet_energy": 0.08954904042184353
+      },
+      {
+        "arch": "gcn",
+        "depth": 2,
+        "c_index_mean": 0.7467126069443057,
+        "c_index_sd": 0.001825404751600701,
+        "dirichlet_energy": 0.026464547030627728
+      },
+      {
+        "arch": "gcn",
+        "depth": 3,
+        "c_index_mean": 0.7240736615050007,
+        "c_index_sd": 0.008374156331811378,
+        "dirichlet_energy": 0.019321139436215162
+      },
+      {
+        "arch": "gcn",
+        "depth": 4,
+        "c_index_mean": 0.7043450352149043,
+        "c_index_sd": 0.009338287576577786,
+        "dirichlet_energy": 0.014308417215943336
+      },
+      {
+        "arch": "gcn",
+        "depth": 6,
+        "c_index_mean": 0.7083103930702053,
+        "c_index_sd": 0.012337380209146931,
+        "dirichlet_energy": 0.030625387094914913
+      },
+      {
+        "arch": "gcn",
+        "depth": 8,
+        "c_index_mean": 0.6935355832289818,
+        "c_index_sd": 0.007075844137663767,
+        "dirichlet_energy": 0.007305766921490431
+      },
+      {
+        "arch": "resgcn",
+        "depth": 1,
+        "c_index_mean": 0.7670445088052199,
+        "c_index_sd": 0.015582520501126296,
+        "dirichlet_energy": 0.3193923383951187
+      },
+      {
+        "arch": "resgcn",
+        "depth": 2,
+        "c_index_mean": 0.7742974731140115,
+        "c_index_sd": 0.02013642947928379,
+        "dirichlet_energy": 0.22084250301122665
+      },
+      {
+        "arch": "resgcn",
+        "depth": 3,
+        "c_index_mean": 0.7679230675335739,
+        "c_index_sd": 0.01533647284171602,
+        "dirichlet_energy": 0.20410101115703583
+      },
+      {
+        "arch": "resgcn",
+        "depth": 4,
+        "c_index_mean": 0.7568259553179157,
+        "c_index_sd": 0.005139045736269332,
+        "dirichlet_energy": 0.17046446353197098
+      },
+      {
+        "arch": "resgcn",
+        "depth": 6,
+        "c_index_mean": 0.7682886179590465,
+        "c_index_sd": 0.014127574324318604,
+        "dirichlet_energy": 0.12800058349967003
+      },
+      {
+        "arch": "resgcn",
+        "depth": 8,
+        "c_index_mean": 0.7733280069243317,
+        "c_index_sd": 0.01309408879567675,
+        "dirichlet_energy": 0.10268814861774445
+      },
+      {
+        "arch": "sage",
+        "depth": 1,
+        "c_index_mean": 0.7582875168264163,
+        "c_index_sd": 0.010424268963168393,
+        "dirichlet_energy": 0.40757565200328827
+      },
+      {
+        "arch": "sage",
+        "depth": 2,
+        "c_index_mean": 0.7610072717433148,
+        "c_index_sd": 0.0138187877127256,
+        "dirichlet_energy": 0.5061663240194321
+      },
+      {
+        "arch": "sage",
+        "depth": 3,
+        "c_index_mean": 0.7637765349490108,
+        "c_index_sd": 0.012314546644917157,
+        "dirichlet_energy": 0.36309489607810974
+      },
+      {
+        "arch": "sage",
+        "depth": 4,
+        "c_index_mean": 0.7508937099719084,
+        "c_index_sd": 0.010227942990351846,
+        "dirichlet_energy": 0.44064024090766907
+      },
+      {
+        "arch": "sage",
+        "depth": 6,
+        "c_index_mean": 0.7565722253378301,
+        "c_index_sd": 0.016356300911379296,
+        "dirichlet_energy": 0.3177381455898285
+      },
+      {
+        "arch": "sage",
+        "depth": 8,
+        "c_index_mean": 0.7215007242721214,
+        "c_index_sd": 0.017272204254127732,
+        "dirichlet_energy": 0.16207633540034294
+      },
+      {
+        "arch": "gatv2",
+        "depth": 1,
+        "c_index_mean": 0.7630185459757017,
+        "c_index_sd": 0.004637774312197529,
+        "dirichlet_energy": 0.32634803652763367
+      },
+      {
+        "arch": "gatv2",
+        "depth": 2,
+        "c_index_mean": 0.7745087369325859,
+        "c_index_sd": 0.013600054971272368,
+        "dirichlet_energy": 0.3545861095190048
+      },
+      {
+        "arch": "gatv2",
+        "depth": 3,
+        "c_index_mean": 0.7564388517149927,
+        "c_index_sd": 0.013748793235460577,
+        "dirichlet_energy": 0.34214702248573303
+      },
+      {
+        "arch": "gatv2",
+        "depth": 4,
+        "c_index_mean": 0.7703274205071868,
+        "c_index_sd": 0.004920312994816156,
+        "dirichlet_energy": 0.2930670380592346
+      },
+      {
+        "arch": "gatv2",
+        "depth": 6,
+        "c_index_mean": 0.7676488513650204,
+        "c_index_sd": 0.017086548171138194,
+        "dirichlet_energy": 0.40203043818473816
+      },
+      {
+        "arch": "gatv2",
+        "depth": 8,
+        "c_index_mean": 0.7638755515266051,
+        "c_index_sd": 0.0025170270101859127,
+        "dirichlet_energy": 0.21885888278484344
+      }
+    ],
+    "patient": [
+      {
+        "arch": "gcn",
+        "depth": 1,
+        "c_index_mean": 0.7796571918705292,
+        "c_index_sd": 0.006289714277699421,
+        "dirichlet_energy": 0.06875433027744293
+      },
+      {
+        "arch": "gcn",
+        "depth": 2,
+        "c_index_mean": 0.7811922906676765,
+        "c_index_sd": 0.013340424224260738,
+        "dirichlet_energy": 0.061969414353370667
+      },
+      {
+        "arch": "gcn",
+        "depth": 3,
+        "c_index_mean": 0.7788769262437086,
+        "c_index_sd": 0.014866288993634735,
+        "dirichlet_energy": 0.06022638641297817
+      },
+      {
+        "arch": "gcn",
+        "depth": 4,
+        "c_index_mean": 0.7778918012807285,
+        "c_index_sd": 0.01565403904296636,
+        "dirichlet_energy": 0.059588655829429626
+      },
+      {
+        "arch": "gcn",
+        "depth": 6,
+        "c_index_mean": 0.7778915096798515,
+        "c_index_sd": 0.015358268273370668,
+        "dirichlet_energy": 0.05861036479473114
+      },
+      {
+        "arch": "gcn",
+        "depth": 8,
+        "c_index_mean": 0.7768500425674101,
+        "c_index_sd": 0.008998176123994284,
+        "dirichlet_energy": 0.060292799025774
+      },
+      {
+        "arch": "resgcn",
+        "depth": 1,
+        "c_index_mean": 0.7756114921421972,
+        "c_index_sd": 0.0027364798305651306,
+        "dirichlet_energy": 0.07559041306376457
+      },
+      {
+        "arch": "resgcn",
+        "depth": 2,
+        "c_index_mean": 0.7719603478405774,
+        "c_index_sd": 0.0006191853023360117,
+        "dirichlet_energy": 0.07878198102116585
+      },
+      {
+        "arch": "resgcn",
+        "depth": 3,
+        "c_index_mean": 0.7737375968660448,
+        "c_index_sd": 0.002044501229287232,
+        "dirichlet_energy": 0.06717900559306145
+      },
+      {
+        "arch": "resgcn",
+        "depth": 4,
+        "c_index_mean": 0.7778799428450618,
+        "c_index_sd": 0.003626027746076177,
+        "dirichlet_energy": 0.06547169759869576
+      },
+      {
+        "arch": "resgcn",
+        "depth": 6,
+        "c_index_mean": 0.7730502838787998,
+        "c_index_sd": 0.004902938266665491,
+        "dirichlet_energy": 0.06485206633806229
+      },
+      {
+        "arch": "resgcn",
+        "depth": 8,
+        "c_index_mean": 0.7744323942758009,
+        "c_index_sd": 0.006777513944864255,
+        "dirichlet_energy": 0.06555117666721344
+      },
+      {
+        "arch": "sage",
+        "depth": 1,
+        "c_index_mean": 0.7750714327378496,
+        "c_index_sd": 0.0049542260009246,
+        "dirichlet_energy": 0.07655865326523781
+      },
+      {
+        "arch": "sage",
+        "depth": 2,
+        "c_index_mean": 0.7814844650264552,
+        "c_index_sd": 0.009692876333458,
+        "dirichlet_energy": 0.07867666706442833
+      },
+      {
+        "arch": "sage",
+        "depth": 3,
+        "c_index_mean": 0.7797108124118047,
+        "c_index_sd": 0.01067702929351455,
+        "dirichlet_energy": 0.07138323038816452
+      },
+      {
+        "arch": "sage",
+        "depth": 4,
+        "c_index_mean": 0.7827216546475751,
+        "c_index_sd": 0.014574309035440769,
+        "dirichlet_energy": 0.07840419560670853
+      },
+      {
+        "arch": "sage",
+        "depth": 6,
+        "c_index_mean": 0.7816347318184156,
+        "c_index_sd": 0.012108483418927785,
+        "dirichlet_energy": 0.0783449076116085
+      },
+      {
+        "arch": "sage",
+        "depth": 8,
+        "c_index_mean": 0.78006078692443,
+        "c_index_sd": 0.015656177449398068,
+        "dirichlet_energy": 0.07511445879936218
+      },
+      {
+        "arch": "gatv2",
+        "depth": 1,
+        "c_index_mean": 0.7689436735872659,
+        "c_index_sd": 0.010431880436175434,
+        "dirichlet_energy": 0.08185310661792755
+      },
+      {
+        "arch": "gatv2",
+        "depth": 2,
+        "c_index_mean": 0.7650087141520097,
+        "c_index_sd": 0.0016612356165315867,
+        "dirichlet_energy": 0.08795920386910439
+      },
+      {
+        "arch": "gatv2",
+        "depth": 3,
+        "c_index_mean": 0.7710239834042554,
+        "c_index_sd": 0.00037363306378362937,
+        "dirichlet_energy": 0.07455776259303093
+      },
+      {
+        "arch": "gatv2",
+        "depth": 4,
+        "c_index_mean": 0.7714718677713661,
+        "c_index_sd": 0.0039154804966690104,
+        "dirichlet_energy": 0.06710822694003582
+      },
+      {
+        "arch": "gatv2",
+        "depth": 6,
+        "c_index_mean": 0.7725568465946786,
+        "c_index_sd": 0.004409500982544279,
+        "dirichlet_energy": 0.06765798851847649
+      },
+      {
+        "arch": "gatv2",
+        "depth": 8,
+        "c_index_mean": 0.7772444035935375,
+        "c_index_sd": 0.008998564925163655,
+        "dirichlet_energy": 0.061871470883488655
+      }
+    ]
+  },
+  "k_sweep": [
+    {
+      "k": 3,
+      "idh_homophily": 0.887,
+      "idh_homophily_adj": 0.7695,
+      "cohort_homophily_adj": 0.8349,
+      "log_pfi_morans_i": 0.1536,
+      "gcn_c_index": 0.7754701677771331,
+      "gatv2_c_index": 0.7778766380351217
+    },
+    {
+      "k": 5,
+      "idh_homophily": 0.8792,
+      "idh_homophily_adj": 0.7532,
+      "cohort_homophily_adj": 0.8257,
+      "log_pfi_morans_i": 0.1581,
+      "gcn_c_index": 0.7800044447749686,
+      "gatv2_c_index": 0.7653547034526487
+    },
+    {
+      "k": 10,
+      "idh_homophily": 0.8684,
+      "idh_homophily_adj": 0.7314,
+      "cohort_homophily_adj": 0.8025,
+      "log_pfi_morans_i": 0.1498,
+      "gcn_c_index": 0.7811922906676765,
+      "gatv2_c_index": 0.7650087141520097
+    },
+    {
+      "k": 15,
+      "idh_homophily": 0.8621,
+      "idh_homophily_adj": 0.7184,
+      "cohort_homophily_adj": 0.7815,
+      "log_pfi_morans_i": 0.1473,
+      "gcn_c_index": 0.7782329305667499,
+      "gatv2_c_index": 0.7679686574546905
+    },
+    {
+      "k": 25,
+      "idh_homophily": 0.8533,
+      "idh_homophily_adj": 0.7005,
+      "cohort_homophily_adj": 0.7586,
+      "log_pfi_morans_i": 0.1434,
+      "gcn_c_index": 0.7744899028287705,
+      "gatv2_c_index": 0.7620495484516678
+    },
+    {
+      "k": 40,
+      "idh_homophily": 0.8442,
+      "idh_homophily_adj": 0.6815,
+      "cohort_homophily_adj": 0.7377,
+      "log_pfi_morans_i": 0.1349,
+      "gcn_c_index": 0.7723683169076341,
+      "gatv2_c_index": 0.7588444417116043
+    }
+  ],
+  "elapsed_sec": 462.0
+}
