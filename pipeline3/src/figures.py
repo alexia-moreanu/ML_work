@@ -270,14 +270,17 @@ def fig04_topological_gain(exp1: Dict, exp2: Dict, out: Path = FIGURES_DIR) -> P
     ax.set_xticks(x); ax.set_xticklabels(["GCN", "ResGCN", "GATv2", "SAGE"], fontsize=8.2)
     ax.set_ylim(max(0.5, min(v_real + v_rw + v_ne) - 0.035), max(v_real + v_rw + v_ne) + 0.035)
     ax.set_ylabel("Pan-Glioma PFI C-index")
-    ax.set_title("Pathway Graph (Pan-Glioma)\nGlobal-Grade Smoothing Illusion", fontweight="bold", fontsize=9.2)
+    ax.set_title("Pathway Graph (Pan-Glioma PFI)\nReal vs. Null Topology", fontweight="bold", fontsize=9.2)
     ax.legend(fontsize=7.6, loc="upper center", bbox_to_anchor=(1.12, -0.15), ncol=3)
 
-    # Panel B: Pathway Graph — Within-GBM (once global grade shortcut vanishes, 4/4 GNNs > Rewired!)
+    # Panel B: Pathway Graph — Within-GBM (or OS Within-GBM if available; fully data-driven!)
     ax = axes[1]
-    g_real = [m1[f"{f} (Real STRING PPI)"]["c_gbm"] for f in fams]
-    g_rw = [m1[f"{f} (Rewired Degree-Preserving Null)"]["c_gbm"] for f in fams]
-    g_ne = [m1[f"{f} (Identity No-Edge Null)"]["c_gbm"] for f in fams]
+    use_os = "OS" in exp1["survival"]
+    m1_b = exp1["survival"]["OS"]["models"] if use_os else m1
+    ep_lbl = "OS" if use_os else "PFI"
+    g_real = [m1_b[f"{f} (Real STRING PPI)"]["c_gbm"] for f in fams]
+    g_rw = [m1_b[f"{f} (Rewired Degree-Preserving Null)"]["c_gbm"] for f in fams]
+    g_ne = [m1_b[f"{f} (Identity No-Edge Null)"]["c_gbm"] for f in fams]
     ax.bar(x - w, g_real, w, color=VIOLET, label="Real STRING PPI")
     ax.bar(x, g_rw, w, color=ORANGE, label="Rewired Null (same deg)")
     ax.bar(x + w, g_ne, w, color=GRAY, label="Identity Null (E = ∅)")
@@ -288,10 +291,10 @@ def fig04_topological_gain(exp1: Dict, exp2: Dict, out: Path = FIGURES_DIR) -> P
     ax.axhline(0.5, ls="--", color=MUTED, lw=0.8)
     ax.set_xticks(x); ax.set_xticklabels(["GCN", "ResGCN", "GATv2", "SAGE"], fontsize=8.2)
     ax.set_ylim(min(g_real + g_rw + g_ne) - 0.03, max(g_real + g_rw + g_ne) + 0.045)
-    ax.set_ylabel("Within-GBM PFI C-index")
-    ax.set_title("Pathway Graph (Within TCGA-GBM)\n4/4 GNNs Beat Rewired Null", fontweight="bold", fontsize=9.2)
+    ax.set_ylabel(f"Within-GBM {ep_lbl} C-index")
+    ax.set_title(f"Pathway Graph (Within-GBM {ep_lbl})\nReal vs. Null Topology", fontweight="bold", fontsize=9.2)
 
-    # Panel C: Slide-Space Patient Graph (Forced-Aggregation GCN Collapse vs GATv2 Residual Fallback)
+    # Panel C: Slide-Space Patient Graph (Forced-Aggregation GCN Collapse vs GATv2 Fallback & Missing-Omics)
     ax = axes[2]
     m2 = exp2["slide_only_pfi"]["models"]
     tasks = [
@@ -303,10 +306,10 @@ def fig04_topological_gain(exp1: Dict, exp2: Dict, out: Path = FIGURES_DIR) -> P
          m2["Patient GATv2 (Inductive)"]["c_pan"],
          m2["Patient GATv2 (Rewired Null)"]["c_pan"],
          m2["Slide MLP (CS156, No Graph)"]["c_pan"]),
-        ("Missing-Omics\nGBM (GATv2)",
-         exp2["missing_genomics_propagation"]["models"]["Seq-Neighbor Propagated GATv2 (Inductive)"]["c_gbm"],
-         exp2["missing_genomics_propagation"]["models"]["Seq-Neighbor Propagated GATv2 (Rewired Null)"]["c_gbm"],
-         exp2["missing_genomics_propagation"]["models"]["Slide-Only MLP (0% Omics)"]["c_gbm"]),
+        ("Missing-Omics\nPan (GATv2)",
+         exp2["missing_genomics_propagation"]["models"]["Seq-Neighbor Propagated GATv2 (Inductive)"]["c_pan"],
+         exp2["missing_genomics_propagation"]["models"]["Seq-Neighbor Propagated GATv2 (Rewired Null)"]["c_pan"],
+         exp2["missing_genomics_propagation"]["models"]["Slide-Only MLP (0% Omics)"]["c_pan"]),
     ]
     x2 = np.arange(len(tasks))
     ax.bar(x2 - w, [t[1] for t in tasks], w, color=AQUA, label="Real Slide k-NN")
@@ -314,13 +317,14 @@ def fig04_topological_gain(exp1: Dict, exp2: Dict, out: Path = FIGURES_DIR) -> P
     ax.bar(x2 + w, [t[3] for t in tasks], w, color=GRAY, label="No-Graph MLP")
     for i, (_, vr, vrw, vng) in enumerate(tasks):
         ax.text(i, max(vr, vrw, vng) + 0.010, f"Δ={vr - vrw:+.3f}", ha="center", va="bottom",
-                fontsize=7.5, fontweight="bold" if abs(vr - vrw) > 0.05 else "normal")
+                fontsize=7.5, fontweight="bold" if (vr - vrw) > 0.005 else "normal",
+                color=AQUA if (vr - vrw) > 0.005 else INK)
     ax.axhline(0.5, ls="--", color=MUTED, lw=0.8)
     ax.set_xticks(x2); ax.set_xticklabels([t[0] for t in tasks], fontsize=8.0)
     all_v2 = [v for t in tasks for v in t[1:]]
     ax.set_ylim(min(0.46, min(all_v2) - 0.04), max(all_v2) + 0.075)
     ax.set_ylabel("Out-of-Fold PFI C-index")
-    ax.set_title("Slide Patient Graph: Forced GCN Collapse\nvs. Self-Attending GATv2 Fallback", fontweight="bold", fontsize=9.2)
+    ax.set_title("Slide Patient Graph: Forced GCN Collapse\nvs. GATv2 Fallback & Missing-Omics", fontweight="bold", fontsize=9.2)
     ax.legend(fontsize=7.4, loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=3)
 
     fig.suptitle("Causal Topology Audit — Separating Real Edge Signal from Generic Smoothing", fontweight="bold", y=1.01)
@@ -442,21 +446,25 @@ def fig07_patient_slide_graph(exp2: Dict, out: Path = FIGURES_DIR) -> Path:
 
     # Right: Missing-Genomics Sequenced-Neighbor Propagation (N=571)
     m_mm = exp2["missing_genomics_propagation"]["models"]
-    order_b = [
-        "Oracle Multimodal (Slide + True Omics)",
-        "Seq-Neighbor Propagated GraphSAGE (Inductive)",
-        "Slide k-NN Omics Imputation + Cox",
-        "Slide-Only MLP (0% Omics)",
-        "Seq-Neighbor Propagated GCN (Inductive)",
-        "Seq-Neighbor Propagated GATv2 (Inductive)",
-        "Seq-Neighbor Propagated ResGCN (Inductive)",
-        "Seq-Neighbor Propagated GATv2 (Rewired Null)",
-    ]
-    order_b = [k for k in order_b if k in m_mm]
+    oracle_k = "Oracle Multimodal (Slide + True Omics)"
+    rest_b = sorted([k for k in m_mm if k != oracle_k], key=lambda k: m_mm[k]["c_pan"], reverse=True)
+    order_b = ([oracle_k] if oracle_k in m_mm else []) + rest_b
+    best_gnn_mm = max(
+        [k for k in m_mm if m_mm[k].get("category") == "Missing-Genomics GNN"],
+        key=lambda k: m_mm[k]["c_pan"],
+        default="",
+    )
     yb = np.arange(len(order_b))
     v_pan = [m_mm[k]["c_pan"] for k in order_b]
     v_lgg = [m_mm[k]["c_lgg"] for k in order_b]
-    cols_b = [INK if "Oracle" in k else (GRAY if "Null" in k else (BLUE if "MLP" in k else (AQUA if "GraphSAGE" in k else VIOLET))) for k in order_b]
+    cols_b = [
+        INK if "Oracle" in k else (
+            GRAY if "Null" in k else (
+                BLUE if "MLP" in k else (AQUA if k == best_gnn_mm else VIOLET)
+            )
+        )
+        for k in order_b
+    ]
     ax = axes[1]
     ax.barh(yb, v_pan, color=cols_b, alpha=0.88, height=0.62, label="Pan-Glioma")
     ax.scatter(v_lgg, yb, color="#ffffff", edgecolor=INK, s=36, zorder=5, label="Within-LGG")

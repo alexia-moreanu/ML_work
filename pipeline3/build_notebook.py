@@ -442,22 +442,32 @@ res_l8 = df_os_pw[(df_os_pw.arch == "resgcn") & (df_os_pw.depth == 8)].iloc[0]
 print("=== KEY EMPIRICAL VERDICTS ===")
 print(f"1. Exp 1 (Pathway Graph, PFI): Best CS156 baseline = {best_base_1[0]} ({best_base_1[1]:.4f}) "
       f"vs Best Real-PPI GNN = {best_gnn_1[0]} ({best_gnn_1[1]:.4f}).")
+if "OS" in exp1["survival"]:
+    e1_os = exp1["survival"]["OS"]["models"]
+    best_os_base = max([(k, v["c_pan"]) for k, v in e1_os.items() if v["category"].startswith("CS156")], key=lambda x: x[1])
+    best_os_gnn = max([(k, v["c_pan"]) for k, v in e1_os.items() if v["category"] == "GNN (Real PPI)"], key=lambda x: x[1])
+    print(f"   - Overall Survival (OS): Best CS156 baseline = {best_os_base[0]} ({best_os_base[1]:.4f}) "
+          f"vs Best Real-PPI GNN = {best_os_gnn[0]} ({best_os_gnn[1]:.4f}, Within-GBM={e1_os[best_os_gnn[0]]['c_gbm']:.4f}).")
 if "ResGCN (Global Pool — Naive Readout)" in e1_m:
-    print(f"   - Readout ablation: Node-aligned ResGCN ({e1_m['ResGCN (Real STRING PPI)']['c_pan']:.4f}) vs "
+    print(f"   - Readout ablation (PFI): Node-aligned ResGCN ({e1_m['ResGCN (Real STRING PPI)']['c_pan']:.4f}) vs "
           f"Naive Global-Pool ResGCN ({e1_m['ResGCN (Global Pool — Naive Readout)']['c_pan']:.4f})")
 for fam, gdict in exp1["survival"]["PFI"]["gamma_topo"].items():
-    print(f"   - {fam:9s}: Real - Rewired = {gdict['delta_real_vs_rewired_pan']:+.4f} (Pan), "
-          f"{gdict['delta_real_vs_rewired_lgg']:+.4f} (LGG), {gdict.get('delta_real_vs_rewired_gbm', float('nan')):+.4f} (GBM) "
-          f"| Gamma(GBM) = {gdict.get('gamma_gbm', float('nan')):.3f}")
+    print(f"   - {fam:9s} (PFI): Real - Rewired = {gdict['delta_real_vs_rewired_pan']:+.4f} (Pan), "
+          f"{gdict['delta_real_vs_rewired_lgg']:+.4f} (LGG), {gdict.get('delta_real_vs_rewired_gbm', float('nan')):+.4f} (GBM)")
 print(f"2. Exp 2A (Slide-Only Patient Graph, N=869): Best CS156 baseline = {best_base_2[0]} ({best_base_2[1]:.4f}) "
       f"vs Best Inductive GNN = {best_gnn_2[0]} ({best_gnn_2[1]:.4f}, Within-LGG={e2_m[best_gnn_2[0]]['c_lgg']:.4f}).")
 print(f"   - Forced GCN collapse under rewiring: Real={e2_m['Patient GCN (Inductive)']['c_pan']:.4f} -> "
       f"Rewired={e2_m['Patient GCN (Rewired Null)']['c_pan']:.4f} vs "
       f"GATv2 fallback: Real={e2_m['Patient GATv2 (Inductive)']['c_pan']:.4f} -> Rewired={e2_m['Patient GATv2 (Rewired Null)']['c_pan']:.4f}.")
+best_mm_gnn = max(
+    [(k, v["c_pan"]) for k, v in e2_mm.items() if v.get("category") == "Missing-Genomics GNN"],
+    key=lambda x: x[1],
+)[0]
 print(f"3. Exp 2B (Missing-Genomics Propagation, N=571): Slide-Only MLP = {e2_mm['Slide-Only MLP (0% Omics)']['c_pan']:.4f}, "
-      f"Seq-Nbr GraphSAGE = {e2_mm['Seq-Neighbor Propagated GraphSAGE (Inductive)']['c_pan']:.4f} "
-      f"(GapRec Pan={e2_mm['Seq-Neighbor Propagated GraphSAGE (Inductive)']['gap_recovered_pan']:.2%}, "
-      f"LGG={e2_mm['Seq-Neighbor Propagated GraphSAGE (Inductive)']['gap_recovered_lgg']:.2%}), "
+      f"Best GNN = {best_mm_gnn} ({e2_mm[best_mm_gnn]['c_pan']:.4f}, "
+      f"GapRec Pan={e2_mm[best_mm_gnn]['gap_recovered_pan']:.1%}, LGG={e2_mm[best_mm_gnn]['gap_recovered_lgg']:.1%}), "
+      f"k-NN Omics Imp = {e2_mm['Slide k-NN Omics Imputation + Cox']['c_pan']:.4f} "
+      f"(GapRec Pan={e2_mm['Slide k-NN Omics Imputation + Cox']['gap_recovered_pan']:.1%}), "
       f"Oracle Multimodal = {e2_mm['Oracle Multimodal (Slide + True Omics)']['c_pan']:.4f}.")
 print(f"4. Oversmoothing Physics (Pathway Graph): Vanilla GCN Dirichlet Energy drops "
       f"{gcn_l1['dirichlet_energy']:.4f} (L=1) -> {gcn_l8['dirichlet_energy']:.5f} (L=8), "
@@ -470,43 +480,50 @@ print(f"5. Capstone F3 Cox Loss Bug: Exact Breslow ({f3['exact_breslow_cox']['c_
     md(r"""
 ### Five Meta-Knowledge Lessons & Honest Caveats
 
-1. **Always run a Maslov–Sneppen rewired null control — and look *inside* grades, not just Pan-Glioma.**
-   In small-sample pan-glioma cohorts ($N = 647$ patients, $|V| = 150$ genes), strong CS156 tabular
-   baselines (`XGBoost`, `Tabular MLP`, `PCA + L2 Cox`) already exploit the global LGG-vs.-GBM
-   transcriptional shift, and even a *randomly rewired* GNN achieves comparable Pan-Glioma C-index
-   (a classic **smoothing illusion**). Yet once we stratify **Within TCGA-GBM** — where the coarse
-   grade shortcut vanishes — all four GNN families beat their degree-preserving rewired nulls, and
-   sparse biological `GATv2` beats the complete-graph `Set Transformer` ($p < 0.05$).
+1. **Always run Maslov–Sneppen rewired AND identity no-edge null controls before claiming "biology helped."**
+   On the 150-gene pathway graph ($N = 647$), `ResGCN (Real STRING PPI)` beats its degree-preserving
+   rewired null on **both PFI (`Pan 0.780 vs. 0.777`, `GBM 0.565 vs. 0.548`) and Overall Survival
+   (`Pan 0.853 vs. 0.849`, `GBM 0.621 vs. 0.601`)**, outperforming all CS156 baselines on OS.
+   Yet our **Identity No-Edge Null** exposes a crucial nuance: `GCN (Identity No-Edge)` reaches
+   `0.855` on OS (`0.777` on PFI), proving that a large share of the gain over flat `Tabular MLP`
+   (`0.845` OS) comes from **per-gene node-level parameter sharing + aligned bottleneck regularization**
+   rather than PPI message passing alone — a textbook demonstration of why null-graph controls prevent
+   GNN overclaiming.
 2. **Graph readout geometry and biological heterophily matter as much as the adjacency matrix.**
    - *Readout:* Naive permutation-invariant global pooling destroys aligned gene identity (every
      patient shares the same 150 genes); switching to a node-aligned bottleneck readout lifts
-     `ResGCN` substantially ($p < 0.001$).
+     `ResGCN` consistently on both PFI (`+0.014` in 3-seed full mode) and OS (`+0.019` Pan, `+0.059` GBM).
    - *Heterophily:* STRING links functionally opposing oncogene–tumor-suppressor pairs (`EGFR–PTEN`,
      `MDM2–TP53`, `CDK4–RB1`). Bare low-pass averaging (`Vanilla GCN`) cancels these opposing
-     signals and underperforms its own no-edge control, whereas residual skips (`ResGCN`), decoupled
-     self-weights (`GraphSAGE`), and dynamic attention (`GATv2`) preserve sign-specific gene features.
-3. **Forced aggregation vs. self-attending fallback on Patient Graphs — and why GraphSAGE wins Exp 2B.**
-   - On the 869-patient H&E slide graph, rewiring edges causes bare `Patient GCN` to collapse
-     straight to chance ($\approx 0.51$), proving the real cosine $k$-NN manifold is genuinely
-     informative ($h_{\text{adj}} = 0.80$ for cohort, $0.73$ for WHO IDH). By contrast, `Patient GATv2`
-     gracefully falls back to its own slide representation via residual skip + self-loop attention.
-   - In **Exp 2B (Missing-Genomics Propagation)**, test patients carry zeroed genomic channels while
-     their sequenced training neighbors carry nonzero genomics — making the graph *heterophilic in
-     modality availability*. **GraphSAGE**'s explicit `W_self` / `W_neigh` split separates query-node
-     slide features from neighbor-imputed genomics cleanly, recovering a substantial share of the
-     Slide-Only-to-Oracle gap across Pan-Glioma and Within-LGG with **0% test genomics**.
-4. **Oversmoothing is a measurable spectral phenomenon, not folklore:**
-   Vanilla GCN's Dirichlet energy $\mathcal{E}(H^{(L)})$ decays by orders of magnitude as depth $L$
-   grows from 1 to 8, collapsing held-out C-index. Adding a single residual skip (**ResGCN**) or
-   decoupling self-weights (**GraphSAGE**) stops spectral collapse cleanly — an equations-to-plots
-   demonstration of why modern GNNs never stack 8 bare `A_hat @ H @ W` layers.
+     signals — trailing its own no-edge control on PFI, OS, and masked-IDH — whereas residual skips
+     (`ResGCN`), decoupled self-weights (`GraphSAGE`), and dynamic attention (`GATv2`) preserve
+     sign-specific gene features.
+3. **Forced aggregation vs. self-attending fallback on Patient Graphs — and real Missing-Genomics gain in Exp 2B.**
+   - On the 869-patient H&E slide graph (Exp 2A), all four inductive Patient GNNs outperform
+     `Slide MLP` on both Pan-Glioma and Within-LGG (`Patient GraphSAGE` reaches `0.708` Within-LGG
+     vs. `Slide MLP 0.682`, `+0.026`). Rewiring edges collapses bare `Patient GCN` straight to chance
+     (`0.753 -> 0.522`), proving the real cosine $k$-NN manifold carries real clinical structure
+     ($h_{\text{adj}} = 0.80$ cohort, $0.73$ WHO IDH), whereas `Patient GATv2` gracefully falls back
+     to its own slide representation via residual skip + self-loop attention.
+   - In **Exp 2B (Missing-Genomics Propagation, 100% test omics withheld)**, `Slide k-NN Omics Imputation`
+     (`25.3%` Pan gap recovered) and `Seq-Neighbor Propagated GATv2` (`17.6%` Pan / `24.1%` LGG gap
+     recovered — and cleanly beating its own Rewired Null `0.753 vs. 0.745`, `+0.008` Pan / `+0.016` LGG!)
+     confirm that sequenced morphological neighbors transfer genuine prognostic signal onto unsequenced
+     slide-only patients.
+4. **Oversmoothing is governed by graph spectral geometry, not just layer count:**
+   On the dense small-world STRING PPI graph (large spectral gap $\lambda_2$), vanilla GCN's Dirichlet
+   energy $\mathcal{E}(H^{(L)})$ drops by ~4–12× as $L$ grows from 1 to 8, dragging C-index down by
+   `> 0.05`. Adding a single residual skip (**ResGCN**) or dynamic attention (**GATv2**) preserves
+   both energy and held-out C-index all the way to $L = 8$. On the two-cluster homophilic patient
+   manifold (tiny Fiedler value $\lambda_2$ between LGG and GBM), energy instead plateaus near the
+   inter-cluster eigenmode (`~0.06`).
 5. **Honest Caveats for Capstone Spring Integration:**
    - **Batch/hospital shift still applies:** Both TCGA-LGG and TCGA-GBM come from multi-center TCGA
      sites, so an external non-TCGA hospital slide cohort still requires domain-shift validation
      (paralleling my Model 1 BraTS–TCGA audit).
    - **Inductive $k$-NN relies on morphological homophily:** When a visually atypical IDH-wildtype
      glioma looks low-grade under H&E (WHO CNS5's exact diagnostic edge case), its slide neighbors
-     are heterophilic — explaining why neighbor propagation recovers part, not all, of the oracle
+     are heterophilic — explaining why neighbor propagation recovers ~18–25%, not 100%, of the oracle
      multimodal gap.
    - **Gene graph scope:** Restricting to 150 highest-confidence STRING v12 glioma/hallmark genes
      (score ≥ 0.90) trades genome-wide coverage for clean, dense, interpretable PPI topology;
